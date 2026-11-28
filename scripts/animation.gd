@@ -187,8 +187,8 @@ func assign_id(buttonid, CompoId):
 	#EVENTS.anim_finish.emit()
 
 func stop_anim(idtableImport):
-	if idtable != idtableImport:
-		print("stop anim pass")
+	if idtable != idtableImport: #|| : ### BUG HERE
+		print("stop anim pass", idtable)
 		pass
 	else:
 		self.stop()
@@ -213,7 +213,7 @@ func replay_anim_not_playlist(idTableImport):
 
 func play_anim_in_playlist(idArray, idTableImport, loopTimeImport):
 	if idArray != id || idtable != idTableImport:
-		print("pass")
+		print("pass", id)
 		pass
 	else:
 		loop = loopTimeImport
