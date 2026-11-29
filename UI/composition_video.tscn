@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ccajgieb5ws0" path="res://scripts/composition_video.gd" id="1_8nfwn"]
 [ext_resource type="Script" uid="uid://d4al31rrfr4oj" path="res://scripts/cliptable.gd" id="2_mx8h4"]
+[ext_resource type="Script" uid="uid://bwfad4251il26" path="res://UI/popup_filter.gd" id="4_at1ir"]
 [ext_resource type="Script" uid="uid://b3xbx6c3gelh0" path="res://scripts/bpm_line_edit.gd" id="4_mx8h4"]
 
 [node name="CompositionVideo" type="Control" unique_id=758574285 node_paths=PackedStringArray("window")]
@@ -71,18 +72,21 @@ text = "STOP PLAYLIST"
 [node name="VSeparator2" type="VSeparator" parent="Window/VBoxContainer/HBoxContainer2" unique_id=850657317]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1392619266]
-visible = false
+[node name="FilterBut" type="Button" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1392619266]
 layout_mode = 2
-text = "Test Filter"
+text = "Test FILTER"
 
 [node name="DelAllBut" type="Button" parent="Window/VBoxContainer/HBoxContainer2" unique_id=214730787]
 layout_mode = 2
 text = "DELETTE ALL"
+
+[node name="PopupFilter" type="Popup" parent="." unique_id=1928691573]
+script = ExtResource("4_at1ir")
 
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/AddClipBut" to="Window/VBoxContainer/CLIPTABLE" method="_on_add_clip_but_pressed"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/DelClipBut" to="Window/VBoxContainer/CLIPTABLE" method="_on_del_clip_but_pressed"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/ClipPlayBut" to="." method="_on_clip_play_but_pressed"]
 [connection signal="text_submitted" from="Window/VBoxContainer/HBoxContainer2/LineEdit" to="." method="_on_line_edit_text_submitted"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/StopPlayBut" to="." method="_on_stop_play_but_pressed"]
+[connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/FilterBut" to="PopupFilter" method="_on_filter_but_pressed"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/DelAllBut" to="." method="_on_del_all_but_pressed"]
