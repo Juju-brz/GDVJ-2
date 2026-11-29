@@ -38,26 +38,27 @@ func _ready():
 	EVENTS.loop_time.connect(new_loop_time)
 	EVENTS.exit_playlist.connect(replay_anim_not_playlist)
 	EVENTS.send_stop_playlist.connect(deactive_color)
+	EVENTS.change_blend_mode.connect(change_blend_mode)
 
 	sprite = self
 	set_process_input(true)
 	#GLOBAL.color_changed.connect(_on_color_changed)
 	
-	### MULTIPLY BLEND MODE ###
-	var shader := Shader.new()
-	shader.code = """
-shader_type canvas_item;
-render_mode blend_mul;
-
-void fragment() {
-	vec4 c = texture(TEXTURE, UV);
-	COLOR = vec4(mix(vec3(1.0), c.rgb, c.a), 1.0);
-}
-"""
-	var mat := ShaderMaterial.new()
-	mat.shader = shader
-	material = mat
-	### MULTIPLY BLEND MODE ###
+	#### MULTIPLY BLEND MODE ###
+	#var shader := Shader.new()
+	#shader.code = """
+#shader_type canvas_item;
+#render_mode blend_mul;
+#
+#void fragment() {
+	#vec4 c = texture(TEXTURE, UV);
+	#COLOR = vec4(mix(vec3(1.0), c.rgb, c.a), 1.0);
+#}
+#"""
+	#var mat := ShaderMaterial.new()
+	#mat.shader = shader
+	#material = mat
+	#### MULTIPLY BLEND MODE ###
 
 func _input(event):
 	if Input.is_action_just_pressed("media_change_mode"):
@@ -230,3 +231,37 @@ func new_loop_time(looptime : int, idTableImport):
 	else:
 		loop = looptime
 		#print(loop)
+
+func change_blend_mode(index):
+	print("hoooo", id,index)
+	if index == 0:
+		print("truc")
+		blend_mode_multiply()
+	if index == 1:
+		print("trouc")
+		blend_mode_overlay()
+	if index == 2:
+		print("patapouf")
+		blend_mode_darken()
+
+func blend_mode_multiply():
+	#pass
+	var shader := Shader.new()
+	shader.code = """
+shader_type canvas_item;
+render_mode blend_mul;
+
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	COLOR = vec4(mix(vec3(1.0), c.rgb, c.a), 1.0);
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat
+
+func blend_mode_overlay():
+	pass
+
+func blend_mode_darken():
+	pass

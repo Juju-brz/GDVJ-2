@@ -21,6 +21,8 @@ signal delete_media(id : int)
 signal delete_all_media()
 signal replace_ex_media(id: int)
 signal compotable(idtable: String)
+signal change_blend_mode(index : int)
+
 # Playlist #
 signal anim_stop(idtable : int)
 signal anim_play(id : int, idTable : int, looptime : int)

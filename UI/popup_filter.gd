@@ -13,4 +13,7 @@ func _process(delta: float) -> void:
 
 
 func _on_filter_but_pressed() -> void:
-	self.visible = true
+	if self.visible == true:
+		self.visible = false
+	else:
+		self.visible = true

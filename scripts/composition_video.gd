@@ -95,3 +95,7 @@ func _on_del_all_but_pressed() -> void:
 	else:
 		self.queue_free()
 		EVENTS.delete_all_media.emit(idtable)
+
+
+func _on_blend_mode_option_but_item_selected(index: int) -> void:
+	EVENTS.change_blend_mode.emit(index)
