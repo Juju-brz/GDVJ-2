@@ -2,6 +2,7 @@ extends AnimatedSprite2D
 
 
 ### VARIABLES ###
+
 var is_dragging := false
 var drag_offset := Vector2.ZERO
 
@@ -57,8 +58,6 @@ void fragment() {
 	mat.shader = shader
 	material = mat
 	### MULTIPLY BLEND MODE ###
-
-
 
 func _input(event):
 	if Input.is_action_just_pressed("media_change_mode"):
@@ -169,10 +168,6 @@ func delete_image(buttonid):
 	else:
 		queue_free()
 		EVENTS.delete_icon.emit(buttonid)
-		#EVENTS.anim_finish.emit()
-	#if play_playlist == true:
-		#print("proute")
-		#EVENTS.anim_finish.emit()
 
 func assign_id(buttonid, CompoId):
 	if id != null:
@@ -182,13 +177,9 @@ func assign_id(buttonid, CompoId):
 		idtable = CompoId
 		print( "Scene Animation" ,"id image ", id, " "," id table " , idtable)
 
-#func delette_all():
-	#queue_free()
-	#EVENTS.anim_finish.emit()
-
 func stop_anim(idtableImport):
 	if idtable != idtableImport: #|| : ### BUG HERE
-		print("stop anim pass", idtable)
+		print("stop anim pass ", idtable)
 		pass
 	else:
 		self.stop()
