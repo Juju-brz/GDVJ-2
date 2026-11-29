@@ -2,6 +2,7 @@ extends AnimatedSprite2D
 
 
 ### VARIABLES ###
+
 var is_dragging := false
 var drag_offset := Vector2.ZERO
 
@@ -9,12 +10,13 @@ var is_selected := false
 @onready var sprite
 var zoom_mode = false
 var lock = false
-#@export var emetteur: Node
 var hidebool : bool = false
 
 var id  = null
 
-# Playlist #
+var idtable = null
+
+## Playlist ##
 var loop = 1
 var turn = 1
 var play_playlist = false
@@ -24,21 +26,18 @@ var playlist = false
 
 func _init():
 	EVENTS.add_id_media.connect(assign_id)
-	if GLOBAL.playlist == true:
-		stop_anim()
+	if playlist == true:
+		stop_anim(idtable)
 
 func _ready():
-	#EVENTS.button_compo.connect(_on_button_compo_video_pressed)
 	EVENTS.hide_media.connect(hide_media)
 	EVENTS.lock_media.connect(lock_media)
-	
-	EVENTS.add_button_compo_icon.connect(assign_id)
 	EVENTS.delete_media.connect(delete_image)
-	EVENTS.delete_all_media.connect(delette_all)
 	EVENTS.anim_stop.connect(stop_anim)
 	EVENTS.anim_play.connect(play_anim_in_playlist)
 	EVENTS.loop_time.connect(new_loop_time)
 	EVENTS.exit_playlist.connect(replay_anim_not_playlist)
+	EVENTS.send_stop_playlist.connect(deactive_color)
 
 	sprite = self
 	set_process_input(true)
@@ -59,9 +58,6 @@ void fragment() {
 	mat.shader = shader
 	material = mat
 	### MULTIPLY BLEND MODE ###
-
-#func _on_button_compo_video_pressed():
-	#print("choucroute farchis")
 
 func _input(event):
 	if Input.is_action_just_pressed("media_change_mode"):
@@ -172,54 +168,65 @@ func delete_image(buttonid):
 	else:
 		queue_free()
 		EVENTS.delete_icon.emit(buttonid)
-		#EVENTS.anim_finish.emit()
-	if play_playlist == true:
-		print("proute")
-		EVENTS.anim_finish.emit()
 
-func assign_id(buttonid):
+func assign_id(buttonid, CompoId):
 	if id != null:
 		pass
 	else:
 		id = buttonid
-		print("id image", id)
+		idtable = CompoId
+		print( "Scene Animation" ,"id image ", id, " "," id table " , idtable)
 
-func delette_all():
-	queue_free()
-	EVENTS.anim_finish.emit()
-
-func stop_anim():
-	self.stop()
-	self.visible = false
-	play_playlist = false
-	lock = true
-
-func replay_anim_not_playlist():
-	self.play()
-	self.visible = true
-	GLOBAL.playlist = false
-
-func play_anim_in_playlist(idArray):
-	if idArray != id:
+func stop_anim(idtableImport):
+	if idtable != idtableImport: #|| : ### BUG HERE
+		print("stop anim pass ", idtable)
 		pass
 	else:
-		GLOBAL.playlist = true
+		self.stop()
+		self.visible = false
+		play_playlist = false
+		lock = true
+		EVENTS.deactive_change_color.emit(id)
+
+func deactive_color(idTableImport):
+	if idtable != idTableImport:
+		pass
+	else:
+		EVENTS.deactive_change_color.emit(id)
+
+func replay_anim_not_playlist(idTableImport):
+	if idtable != idTableImport:
+		pass
+	else:
+		self.play()
+		self.visible = true
+		playlist = false
+
+func play_anim_in_playlist(idArray, idTableImport, loopTimeImport):
+	if idArray != id || idtable != idTableImport:
+		print("pass", id)
+		pass
+	else:
+		loop = loopTimeImport
+		playlist = true
 		self.visible = true
 		self.play()
 		play_playlist = true
 		lock = false
+		EVENTS.active_change_color.emit(id)
 
 func _on_animation_looped() -> void:
-	if GLOBAL.playlist == true:
-		if turn >= GLOBAL.loop:
-			EVENTS.anim_finish.emit()
-			#print("loop",GLOBAL.loop )
-			stop_anim()
+	if playlist == true:
+		if turn >= loop:
+			EVENTS.anim_finish.emit(idtable)
+			stop_anim(idtable)
 			turn = 1
 		else:
 			turn += 1
-			#print("turn", turn)
 
-func new_loop_time(looptime : int):
-	GLOBAL.loop = looptime
-	print(loop)
+func new_loop_time(looptime : int, idTableImport):
+	if idtable != idTableImport:
+		pass
+	else:
+		loop = looptime
+		#print(loop)

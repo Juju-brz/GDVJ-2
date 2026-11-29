@@ -1,26 +1,37 @@
 extends Control
 
+### VARIABLES ###
+
 static var next_id := 0
 
 var id: int
+var idtable
 @export var buttonCompoVideo : Button
-#signal action_pressed(id: int)
-@export var buthide : Button
-@export var butlock : Button
+@export var buthide          : Button
+@export var butlock          : Button
+@export var CompositionVideo : Control
 
 var mediaImport : bool = false
+
+#Control Media
 var hide : bool        = false
 var lock : bool        = false
+
+
+### FUNCTIONS ###
 
 func _init():
 	id = next_id
 	next_id += 1
 
 func _ready():
-	#pressed.connect(func(): EVENTS.button_compo.emit(id))
-	print("button id", id)
 	EVENTS.add_button_compo_icon.connect(changeButtonIcon)
 	EVENTS.delete_icon.connect(delette_icon)
+	EVENTS.delete_all_media.connect(delette_all)
+	EVENTS.active_change_color.connect(active_button)
+	EVENTS.deactive_change_color.connect(deactive_button)
+	print("button id ", id, " ", "idtable ", idtable)
+	buttonCompoVideo.modulate = Color("ffffffff")
 
 func changeButtonIcon(buttonid, texture):
 	if buttonid != id:
@@ -31,7 +42,7 @@ func changeButtonIcon(buttonid, texture):
 		mediaImport = true
 
 func _on_button_compo_video_pressed() -> void:
-	EVENTS.button_compo.emit(id)
+	EVENTS.button_compo.emit(id, idtable)
 
 func _on_but_hide_pressed() -> void:
 	if mediaImport == false:
@@ -69,6 +80,20 @@ func delette_icon(imageid):
 		butlock.text = "LOCK"
 		buthide.text = "HIDE"
 
-func _on_del_all_but_pressed() -> void:
-	#EVENTS.delete_media.emit(id)
-	EVENTS.delete_all_media.emit()
+func delette_all(idtableTable):
+	if idtable != idtableTable:
+		pass
+	else:
+		EVENTS.delete_media.emit(id)
+
+func active_button(ImportId):
+	if id != ImportId:
+		pass
+	else:
+		buttonCompoVideo.modulate = Color(0.916, 0.421, 0.406, 1.0)
+
+func deactive_button(ImportId):
+	if id != ImportId:
+		pass
+	else:
+		buttonCompoVideo.modulate = Color("ffffffff")

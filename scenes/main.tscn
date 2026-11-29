@@ -17,7 +17,6 @@ shader = ExtResource("4_eb6dy")
 shader_parameter/tint = Color(1, 0.5, 0.7, 1)
 
 [node name="Main" type="Node2D" unique_id=642545413 node_paths=PackedStringArray("texRect", "BPM_Line_Edit", "file_dialog_texture")]
-visible = false
 script = ExtResource("1_jyhfs")
 texRect = NodePath("CanvasLayer/TextureRect")
 BPM_Line_Edit = NodePath("UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer/BPM_Line_Edit")
@@ -213,6 +212,7 @@ title = "Color Palette"
 position = Vector2i(658, 36)
 size = Vector2i(313, 611)
 visible = false
+transient = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/Color_Palette/Window" unique_id=116535653]
 anchors_preset = 15
@@ -241,6 +241,10 @@ grow_vertical = 2
 [node name="CodeLineWindow" parent="UI/CodeLine" index="0" unique_id=488710302]
 size = Vector2i(482, 654)
 visible = false
+transient = true
+
+[node name="Fragment" parent="UI/CodeLine/CodeLineWindow" index="0" unique_id=1104231432 node_paths=PackedStringArray("texRect")]
+texRect = NodePath("../../../../CanvasLayer/TextureRect")
 
 [node name="Functions" type="Control" parent="UI" unique_id=970065845]
 layout_mode = 1
@@ -256,6 +260,7 @@ title = "Functions"
 position = Vector2i(766, 36)
 size = Vector2i(446, 610)
 visible = false
+transient = true
 
 [node name="TabContainer" type="TabContainer" parent="UI/Functions/Functions" unique_id=422073127]
 anchors_preset = 15

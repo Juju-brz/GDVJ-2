@@ -1,5 +1,7 @@
 extends Control
 
+### VARIABLES ###
+
 var numberanim : Array
 var animplay = false
 
@@ -8,65 +10,53 @@ var playlist = false
 
 var stop = false
 @export var window : Window
+var idtable
 
-#func _init() -> void:
-	#var Proute = "proute"
-	#print(Proute)
-
-func _on_del_all_but_pressed() -> void:
-	self.queue_free()
+### FUNCTIONS ###
 
 func _ready() -> void:
 	EVENTS.add_id_media.connect(add_id_array)
 	EVENTS.delete_media.connect(delete_id_array)
 	EVENTS.anim_finish.connect(animation_finish)
-	
-	window.always_on_top = true
+	#window.always_on_top = true
+	print(idtable, " CompoTable")
 
-func add_id_array(id):
-	var d = id
-	if d in numberanim:
-		pass 
+func add_id_array(id, tableid):
+	if idtable != tableid:
+		pass
 	else:
-		numberanim.append(id)
-		#print("anim import ","id", numberanim)
-		numberanim = quicksort(numberanim)
-		print("anim import ","id", numberanim)
-		#animOrder = quicksort(numberanim)
-		#print("Order anim import ","id", animOrder)
+		var d = id
+		if d in numberanim:
+			pass 
+		else:
+			numberanim.append(id)
+			numberanim = quicksort(numberanim)
+			print("anim import ","id", numberanim)
 
 func delete_id_array(id):
 	numberanim.erase(id)
 	print("anim delette ","id", numberanim)
 
-func _on_clip_play_but_pressed() -> void:
-	stop = false
-	playlist_on()
-
 func playlist_on():
-	#playlist = true
-	#var stop = false
 	if numberanim.is_empty():
+		print("CLIP EMPTY")
 		pass
 	else:
 		while stop == false:
-			EVENTS.anim_stop.emit()
+			EVENTS.anim_stop.emit(idtable)
 			for i in numberanim:
 				print(i)
-				EVENTS.anim_play.emit(i)
+				EVENTS.anim_play.emit(i, idtable, looptime)
 				await EVENTS.anim_finish
 			animplay = false
 
-func animation_finish():
-	animplay = true
-	#print("animplay = true")
+func animation_finish(idtableImport):
+	if idtable != idtableImport:
+		pass
+	else:
+		animplay = true
 
-func _on_line_edit_text_submitted(new_text: String) -> void:
-	#looptime = new_text.to_int()
-	#EVENTS.loop_time.emit(looptime)
-	GLOBAL.loop = new_text.to_int()
-
-# REORGANIZE ARRAY ANIM #
+## REORGANIZE ARRAY ANIM ##
 func quicksort(list: Array):
 	if list.size() <= 1: 
 		return list  
@@ -85,6 +75,23 @@ func quicksort(list: Array):
 	
 	return quicksort(little) + [pivot] + quicksort(big)
 
-func _on_button_pressed() -> void:
+func _on_line_edit_text_submitted(new_text: String) -> void:
+	#GLOBAL.loop = new_text.to_int()
+	looptime = new_text.to_int()
+	EVENTS.loop_time.emit(looptime, idtable)
+
+func _on_clip_play_but_pressed() -> void:
+	stop = false
+	playlist_on()
+
+func _on_stop_play_but_pressed() -> void:
 	stop = true
-	EVENTS.exit_playlist.emit()
+	EVENTS.exit_playlist.emit(idtable)
+	EVENTS.send_stop_playlist.emit(idtable)
+
+func _on_del_all_but_pressed() -> void:
+	if idtable != idtable:
+		pass
+	else:
+		self.queue_free()
+		EVENTS.delete_all_media.emit(idtable)
