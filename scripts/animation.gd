@@ -26,6 +26,7 @@ var playlist = false
 
 func _init():
 	EVENTS.add_id_media.connect(assign_id)
+
 	if playlist == true:
 		stop_anim(idtable)
 
@@ -59,6 +60,10 @@ func _ready():
 	#mat.shader = shader
 	#material = mat
 	#### MULTIPLY BLEND MODE ###
+	
+	#print("anim id table", idtable) ### its fucking null !!!
+	#EVENTS.check_loop_blend_mode.emit(idtable)
+	EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
 
 func _input(event):
 	if Input.is_action_just_pressed("media_change_mode"):
@@ -232,17 +237,19 @@ func new_loop_time(looptime : int, idTableImport):
 		loop = looptime
 		#print(loop)
 
-func change_blend_mode(index):
-	print("hoooo", id,index)
-	if index == 0:
-		print("truc")
-		blend_mode_multiply()
-	if index == 1:
-		print("trouc")
-		blend_mode_overlay()
-	if index == 2:
-		print("patapouf")
-		blend_mode_darken()
+func change_blend_mode(index, idtableImport):
+	if idtable != idtableImport:
+		pass
+	else:
+		if index == 0:
+			print("truc")
+			blend_mode_multiply()
+		if index == 1:
+			print("trouc")
+			blend_mode_overlay()
+		if index == 2:
+			print("patapouf")
+			blend_mode_darken()
 
 func blend_mode_multiply():
 	#pass
@@ -261,7 +268,26 @@ void fragment() {
 	material = mat
 
 func blend_mode_overlay():
-	pass
+	var shader := Shader.new()
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat
 
 func blend_mode_darken():
 	pass
+
+func apply_table_option(idtableimport, looptimeImport, blendmode):
+	#if idtable != idtableimport:
+		#pass
+	#else:
+		print("if its dont works I will slepp now !!!")
+		loop = looptimeImport
+		if blendmode == 0:
+			print("truc")
+			blend_mode_multiply()
+		if blendmode == 1:
+			print("trouc")
+			blend_mode_overlay()
+		if blendmode == 2:
+			print("patapouf")
+			blend_mode_darken()

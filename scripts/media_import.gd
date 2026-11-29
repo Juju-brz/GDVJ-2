@@ -106,6 +106,8 @@ func on_dir_selected(dir : String):
 		EVENTS.add_button_compo_icon.emit(buttonid, texture)
 		
 		EVENTS.add_id_media.emit(buttonid, tableid)
+		EVENTS.check_loop_blend_mode.emit(tableid)
+		#EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
 		boutonComp = false
 
 func _on_button_image_pressed() -> void:
