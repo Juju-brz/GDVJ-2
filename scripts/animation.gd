@@ -250,17 +250,25 @@ func change_blend_mode(index, idtableImport):
 		if index == 2:
 			print("patapouf")
 			blend_mode_darken()
+		if index == 3:
+			blend_mode_add()
+		if index == 4:
+			blend_mode_normal()
 
 func blend_mode_multiply():
-	#pass
 	var shader := Shader.new()
-	shader.code = """
+	shader.code = \
+"""
 shader_type canvas_item;
 render_mode blend_mul;
 
+vec3 bm_multiply(vec4 blend) {
+	return mix(vec3(1.0), blend.rgb, blend.a);
+}
+
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
-	COLOR = vec4(mix(vec3(1.0), c.rgb, c.a), 1.0);
+	COLOR = vec4(bm_multiply(c), 1.0);
 }
 """
 	var mat := ShaderMaterial.new()
@@ -269,19 +277,64 @@ void fragment() {
 
 func blend_mode_overlay():
 	var shader := Shader.new()
+	shader.code = \
+"""
+shader_type canvas_item;
+render_mode blend_mul;
+
+vec3  bm_overlay(vec4 blend) {
+	return mix(vec3(1.0), blend.rgb, blend.a *0.5);
+}
+
+void fragment() {
+	vec4 b = texture(TEXTURE, UV);
+	vec3 color = bm_overlay(b);
+	COLOR = vec4(color, 1.0);
+}
+"""
 	var mat := ShaderMaterial.new()
 	mat.shader = shader
 	material = mat
 
 func blend_mode_darken():
-	pass
+	var shader := Shader.new()
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat
+
+
+func blend_mode_add():
+	var shader := Shader.new()
+	shader.code = \
+"""
+shader_type canvas_item;
+render_mode blend_add;
+
+vec3 bm_add(vec4 blend) {
+	return mix(vec3(0.0), blend.rgb, blend.a);
+}
+
+void fragment() {
+	vec4 b = texture(TEXTURE, UV);
+	vec3 color = bm_add(b);
+	COLOR = vec4(color, 1.0);
+ }
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat
+
+func blend_mode_normal():
+	var mat := ShaderMaterial.new()
+	material = mat
 
 func apply_table_option(idtableimport, looptimeImport, blendmode):
-	#if idtable != idtableimport:
-		#pass
-	#else:
-		print("if its dont works I will slepp now !!!")
+	if idtable != idtableimport:
+		pass
+	else:
+		#print("if its dont works I will slepp now !!!")
 		loop = looptimeImport
+		#change_blend_mode(idtableimport,blendmode )
 		if blendmode == 0:
 			print("truc")
 			blend_mode_multiply()
@@ -291,3 +344,7 @@ func apply_table_option(idtableimport, looptimeImport, blendmode):
 		if blendmode == 2:
 			print("patapouf")
 			blend_mode_darken()
+		if blendmode == 3:
+			blend_mode_add()
+		if blendmode == 4:
+			blend_mode_normal()

@@ -101,12 +101,13 @@ func _on_del_all_but_pressed() -> void:
 func _on_blend_mode_option_but_item_selected(index: int) -> void:
 	EVENTS.change_blend_mode.emit(index, idtable)
 	blendmode = index
+	print("blendmode ", blendmode)
 
 
 func check_anim_blend_mode_loop(importtableid):
 	if idtable != importtableid:
-		print("why its dont works !!!!") 
+		#print("why its dont works !!!!") 
 		pass
 	else:
-		print("UUUNIX FOR LIFE !!!")
+		#print("UUUNIX FOR LIFE !!!")
 		EVENTS.checkloop_blend_mode_answer.emit(idtable, looptime, blendmode )
