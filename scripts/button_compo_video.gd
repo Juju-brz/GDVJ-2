@@ -30,6 +30,7 @@ func _ready():
 	EVENTS.delete_all_media.connect(delette_all)
 	EVENTS.active_change_color.connect(active_button)
 	EVENTS.deactive_change_color.connect(deactive_button)
+	EVENTS.send_stop_playlist.connect(deactive_button)
 	
 	print("button id ", id, " ", "idtable ", idtable)
 	buttonCompoVideo.modulate = Color("ffffffff")
