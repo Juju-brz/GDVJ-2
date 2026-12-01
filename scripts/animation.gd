@@ -43,26 +43,6 @@ func _ready():
 
 	sprite = self
 	set_process_input(true)
-	#GLOBAL.color_changed.connect(_on_color_changed)
-	
-	#### MULTIPLY BLEND MODE ###
-	#var shader := Shader.new()
-	#shader.code = """
-#shader_type canvas_item;
-#render_mode blend_mul;
-#
-#void fragment() {
-	#vec4 c = texture(TEXTURE, UV);
-	#COLOR = vec4(mix(vec3(1.0), c.rgb, c.a), 1.0);
-#}
-#"""
-	#var mat := ShaderMaterial.new()
-	#mat.shader = shader
-	#material = mat
-	#### MULTIPLY BLEND MODE ###
-	
-	#print("anim id table", idtable) ### its fucking null !!!
-	#EVENTS.check_loop_blend_mode.emit(idtable)
 	EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
 
 func _input(event):
@@ -210,7 +190,6 @@ func replay_anim_not_playlist(idTableImport):
 
 func play_anim_in_playlist(idArray, idTableImport, loopTimeImport):
 	if idArray != id || idtable != idTableImport:
-		print("pass", id)
 		pass
 	else:
 		loop = loopTimeImport

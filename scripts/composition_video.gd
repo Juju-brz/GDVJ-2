@@ -7,17 +7,20 @@ var animplay = false
 
 var looptime : int
 var playlist = false
+var stop_playlist = false
 
-var stop = false
 @export var window : Window
 var idtable : int
 var blendmode : int = 0
+
+signal local_anim_finish
 ### FUNCTIONS ###
 
 func _ready() -> void:
 	EVENTS.add_id_media.connect(add_id_array)
 	EVENTS.delete_media.connect(delete_id_array)
 	EVENTS.anim_finish.connect(animation_finish)
+	#EVENTS.anim_finish
 	#window.always_on_top = true
 	print(idtable, " CompoTable")
 	EVENTS.check_loop_blend_mode.connect(check_anim_blend_mode_loop)
@@ -40,22 +43,23 @@ func delete_id_array(id):
 
 func playlist_on():
 	if numberanim.is_empty():
-		print("CLIP EMPTY")
 		pass
 	else:
-		while stop == false:
+		while stop_playlist == false:
 			EVENTS.anim_stop.emit(idtable)
 			for i in numberanim:
 				print(i)
 				EVENTS.anim_play.emit(i, idtable, looptime)
-				await EVENTS.anim_finish
-			animplay = false
+				await local_anim_finish
+
+
+
 
 func animation_finish(idtableImport):
 	if idtable != idtableImport:
 		pass
 	else:
-		animplay = true
+		local_anim_finish.emit()
 
 ## REORGANIZE ARRAY ANIM ##
 func quicksort(list: Array):
@@ -82,11 +86,11 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 	EVENTS.loop_time.emit(looptime, idtable)
 
 func _on_clip_play_but_pressed() -> void:
-	stop = false
+	stop_playlist = false
 	playlist_on()
 
 func _on_stop_play_but_pressed() -> void:
-	stop = true
+	stop_playlist = true
 	EVENTS.exit_playlist.emit(idtable)
 	EVENTS.send_stop_playlist.emit(idtable)
 
@@ -97,12 +101,10 @@ func _on_del_all_but_pressed() -> void:
 		self.queue_free()
 		EVENTS.delete_all_media.emit(idtable)
 
-
 func _on_blend_mode_option_but_item_selected(index: int) -> void:
 	EVENTS.change_blend_mode.emit(index, idtable)
 	blendmode = index
 	print("blendmode ", blendmode)
-
 
 func check_anim_blend_mode_loop(importtableid):
 	if idtable != importtableid:
