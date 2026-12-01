@@ -241,16 +241,28 @@ func change_blend_mode(index, idtableImport):
 	if idtable != idtableImport:
 		pass
 	else:
-		if index == 0:
-			blend_mode_multiply()
-		if index == 1:
-			blend_mode_overlay()
-		if index == 2:
-			blend_mode_add()
-		if index == 3:
-			blend_mode_normal()
-		if index == 4:
-			blend_mode_sub()
+		blend_mode_condition(index)
+
+func apply_table_option(idtableimport, looptimeImport, blendmode):
+	if idtable != idtableimport:
+		pass
+	else:
+		#print("if its dont works I will slepp now !!!")
+		loop = looptimeImport
+		blend_mode_condition(blendmode)
+
+
+func blend_mode_condition(index):
+	if index == 0:
+		blend_mode_multiply()
+	if index == 1:
+		blend_mode_overlay()
+	if index == 2:
+		blend_mode_add()
+	if index == 3:
+		blend_mode_normal()
+	if index == 4:
+		blend_mode_sub()
 
 func blend_mode_multiply():
 	var shader := Shader.new()
@@ -299,7 +311,6 @@ func blend_mode_darken():
 	mat.shader = shader
 	material = mat
 
-
 func blend_mode_add():
 	var shader := Shader.new()
 	shader.code = \
@@ -345,21 +356,3 @@ void fragment() {
 	var mat := ShaderMaterial.new()
 	mat.shader = shader
 	material = mat
-
-func apply_table_option(idtableimport, looptimeImport, blendmode):
-	if idtable != idtableimport:
-		pass
-	else:
-		#print("if its dont works I will slepp now !!!")
-		loop = looptimeImport
-		#change_blend_mode(idtableimport,blendmode )
-		if blendmode == 0:
-			blend_mode_multiply()
-		if blendmode == 1:
-			blend_mode_overlay()
-		if blendmode == 2:
-			blend_mode_add()
-		if blendmode == 3:
-			blend_mode_normal()
-		if blendmode == 4:
-			blend_mode_sub()
