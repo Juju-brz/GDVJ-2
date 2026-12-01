@@ -162,7 +162,7 @@ func assign_id(buttonid, CompoId):
 		print( "Scene Animation" ,"id image ", id, " "," id table " , idtable)
 
 func anim_stop(idtableImport):
-	if idtable != idtableImport: #|| : ### BUG HERE
+	if idtable != idtableImport:
 		print("stop anim pass ", idtable)
 		pass
 	else:
@@ -177,6 +177,7 @@ func deactive_color(idTableImport):
 		pass
 	else:
 		EVENTS.deactive_change_color.emit(id)
+		playlist = false
 
 
 func play_anim_in_playlist(idArray, idTableImport, loopTimeImport):
