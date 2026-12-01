@@ -254,6 +254,8 @@ func change_blend_mode(index, idtableImport):
 			blend_mode_add()
 		if index == 4:
 			blend_mode_normal()
+		if index == 5:
+			blend_mode_sub()
 
 func blend_mode_multiply():
 	var shader := Shader.new()
@@ -328,6 +330,27 @@ func blend_mode_normal():
 	var mat := ShaderMaterial.new()
 	material = mat
 
+func blend_mode_sub():
+	var shader := Shader.new()
+	shader.code = \
+"""
+shader_type canvas_item;
+render_mode blend_sub;
+
+vec3 bm_add(vec4 blend) {
+	return mix(vec3(0.0), blend.rgb, blend.a);
+}
+
+void fragment() {
+	vec4 b = texture(TEXTURE, UV);
+	vec3 color = bm_add(b);
+	COLOR = vec4(color, 1.0);
+ }
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat
+
 func apply_table_option(idtableimport, looptimeImport, blendmode):
 	if idtable != idtableimport:
 		pass
@@ -336,15 +359,14 @@ func apply_table_option(idtableimport, looptimeImport, blendmode):
 		loop = looptimeImport
 		#change_blend_mode(idtableimport,blendmode )
 		if blendmode == 0:
-			print("truc")
 			blend_mode_multiply()
 		if blendmode == 1:
-			print("trouc")
 			blend_mode_overlay()
 		if blendmode == 2:
-			print("patapouf")
 			blend_mode_darken()
 		if blendmode == 3:
 			blend_mode_add()
 		if blendmode == 4:
 			blend_mode_normal()
+		if blendmode == 5:
+			blend_mode_sub()
