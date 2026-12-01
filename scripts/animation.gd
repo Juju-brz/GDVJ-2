@@ -242,19 +242,14 @@ func change_blend_mode(index, idtableImport):
 		pass
 	else:
 		if index == 0:
-			print("truc")
 			blend_mode_multiply()
 		if index == 1:
-			print("trouc")
 			blend_mode_overlay()
 		if index == 2:
-			print("patapouf")
-			blend_mode_darken()
-		if index == 3:
 			blend_mode_add()
-		if index == 4:
+		if index == 3:
 			blend_mode_normal()
-		if index == 5:
+		if index == 4:
 			blend_mode_sub()
 
 func blend_mode_multiply():
@@ -363,10 +358,8 @@ func apply_table_option(idtableimport, looptimeImport, blendmode):
 		if blendmode == 1:
 			blend_mode_overlay()
 		if blendmode == 2:
-			blend_mode_darken()
-		if blendmode == 3:
 			blend_mode_add()
-		if blendmode == 4:
+		if blendmode == 3:
 			blend_mode_normal()
-		if blendmode == 5:
+		if blendmode == 4:
 			blend_mode_sub()
