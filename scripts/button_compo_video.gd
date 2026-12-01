@@ -30,6 +30,7 @@ func _ready():
 	EVENTS.delete_all_media.connect(delette_all)
 	EVENTS.active_change_color.connect(active_button)
 	EVENTS.deactive_change_color.connect(deactive_button)
+	
 	print("button id ", id, " ", "idtable ", idtable)
 	buttonCompoVideo.modulate = Color("ffffffff")
 
@@ -80,8 +81,8 @@ func delette_icon(imageid):
 		butlock.text = "LOCK"
 		buthide.text = "HIDE"
 
-func delette_all(idtableTable):
-	if idtable != idtableTable:
+func delette_all(importdtableid):
+	if idtable != importdtableid:
 		pass
 	else:
 		EVENTS.delete_media.emit(id)

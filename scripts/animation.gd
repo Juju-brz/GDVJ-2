@@ -26,6 +26,7 @@ var playlist = false
 
 func _init():
 	EVENTS.add_id_media.connect(assign_id)
+
 	if playlist == true:
 		stop_anim(idtable)
 
@@ -38,26 +39,31 @@ func _ready():
 	EVENTS.loop_time.connect(new_loop_time)
 	EVENTS.exit_playlist.connect(replay_anim_not_playlist)
 	EVENTS.send_stop_playlist.connect(deactive_color)
+	EVENTS.change_blend_mode.connect(change_blend_mode)
 
 	sprite = self
 	set_process_input(true)
 	#GLOBAL.color_changed.connect(_on_color_changed)
 	
-	### MULTIPLY BLEND MODE ###
-	var shader := Shader.new()
-	shader.code = """
-shader_type canvas_item;
-render_mode blend_mul;
-
-void fragment() {
-	vec4 c = texture(TEXTURE, UV);
-	COLOR = vec4(mix(vec3(1.0), c.rgb, c.a), 1.0);
-}
-"""
-	var mat := ShaderMaterial.new()
-	mat.shader = shader
-	material = mat
-	### MULTIPLY BLEND MODE ###
+	#### MULTIPLY BLEND MODE ###
+	#var shader := Shader.new()
+	#shader.code = """
+#shader_type canvas_item;
+#render_mode blend_mul;
+#
+#void fragment() {
+	#vec4 c = texture(TEXTURE, UV);
+	#COLOR = vec4(mix(vec3(1.0), c.rgb, c.a), 1.0);
+#}
+#"""
+	#var mat := ShaderMaterial.new()
+	#mat.shader = shader
+	#material = mat
+	#### MULTIPLY BLEND MODE ###
+	
+	#print("anim id table", idtable) ### its fucking null !!!
+	#EVENTS.check_loop_blend_mode.emit(idtable)
+	EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
 
 func _input(event):
 	if Input.is_action_just_pressed("media_change_mode"):
@@ -230,3 +236,123 @@ func new_loop_time(looptime : int, idTableImport):
 	else:
 		loop = looptime
 		#print(loop)
+
+func change_blend_mode(index, idtableImport):
+	if idtable != idtableImport:
+		pass
+	else:
+		blend_mode_condition(index)
+
+func apply_table_option(idtableimport, looptimeImport, blendmode):
+	if idtable != idtableimport:
+		pass
+	else:
+		#print("if its dont works I will slepp now !!!")
+		loop = looptimeImport
+		blend_mode_condition(blendmode)
+
+
+func blend_mode_condition(index):
+	if index == 0:
+		blend_mode_multiply()
+	if index == 1:
+		blend_mode_overlay()
+	if index == 2:
+		blend_mode_add()
+	if index == 3:
+		blend_mode_normal()
+	if index == 4:
+		blend_mode_sub()
+
+func blend_mode_multiply():
+	var shader := Shader.new()
+	shader.code = \
+"""
+shader_type canvas_item;
+render_mode blend_mul;
+
+vec3 bm_multiply(vec4 blend) {
+	return mix(vec3(1.0), blend.rgb, blend.a);
+}
+
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	COLOR = vec4(bm_multiply(c), 1.0);
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat
+
+func blend_mode_overlay():
+	var shader := Shader.new()
+	shader.code = \
+"""
+shader_type canvas_item;
+render_mode blend_mul;
+
+vec3  bm_overlay(vec4 blend) {
+	return mix(vec3(1.0), blend.rgb, blend.a *0.5);
+}
+
+void fragment() {
+	vec4 b = texture(TEXTURE, UV);
+	vec3 color = bm_overlay(b);
+	COLOR = vec4(color, 1.0);
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat
+
+func blend_mode_darken():
+	var shader := Shader.new()
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat
+
+func blend_mode_add():
+	var shader := Shader.new()
+	shader.code = \
+"""
+shader_type canvas_item;
+render_mode blend_add;
+
+vec3 bm_add(vec4 blend) {
+	return mix(vec3(0.0), blend.rgb, blend.a);
+}
+
+void fragment() {
+	vec4 b = texture(TEXTURE, UV);
+	vec3 color = bm_add(b);
+	COLOR = vec4(color, 1.0);
+ }
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat
+
+func blend_mode_normal():
+	var mat := ShaderMaterial.new()
+	material = mat
+
+func blend_mode_sub():
+	var shader := Shader.new()
+	shader.code = \
+"""
+shader_type canvas_item;
+render_mode blend_sub;
+
+vec3 bm_add(vec4 blend) {
+	return mix(vec3(0.0), blend.rgb, blend.a);
+}
+
+void fragment() {
+	vec4 b = texture(TEXTURE, UV);
+	vec3 color = bm_add(b);
+	COLOR = vec4(color, 1.0);
+ }
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat

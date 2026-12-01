@@ -10,8 +10,8 @@ var playlist = false
 
 var stop = false
 @export var window : Window
-var idtable
-
+var idtable : int
+var blendmode : int = 0
 ### FUNCTIONS ###
 
 func _ready() -> void:
@@ -20,6 +20,7 @@ func _ready() -> void:
 	EVENTS.anim_finish.connect(animation_finish)
 	#window.always_on_top = true
 	print(idtable, " CompoTable")
+	EVENTS.check_loop_blend_mode.connect(check_anim_blend_mode_loop)
 
 func add_id_array(id, tableid):
 	if idtable != tableid:
@@ -95,3 +96,18 @@ func _on_del_all_but_pressed() -> void:
 	else:
 		self.queue_free()
 		EVENTS.delete_all_media.emit(idtable)
+
+
+func _on_blend_mode_option_but_item_selected(index: int) -> void:
+	EVENTS.change_blend_mode.emit(index, idtable)
+	blendmode = index
+	print("blendmode ", blendmode)
+
+
+func check_anim_blend_mode_loop(importtableid):
+	if idtable != importtableid:
+		#print("why its dont works !!!!") 
+		pass
+	else:
+		#print("UUUNIX FOR LIFE !!!")
+		EVENTS.checkloop_blend_mode_answer.emit(idtable, looptime, blendmode )
