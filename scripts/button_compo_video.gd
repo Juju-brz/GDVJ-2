@@ -16,6 +16,7 @@ var mediaImport : bool = false
 var hide : bool        = true
 var lock : bool        = false
 
+var alreadymedia = false
 
 ### FUNCTIONS ###
 
@@ -25,15 +26,16 @@ func _init():
 
 func _ready():
 	EVENTS.add_button_compo_icon.connect(changeButtonIcon)
-	EVENTS.delete_icon.connect(delette_icon)
+	EVENTS.delete_button_icon.connect(delette_icon)
 	EVENTS.delete_all_media.connect(delette_all)
 	EVENTS.active_change_color.connect(play_show)
 	EVENTS.deactive_change_color.connect(unplay_show)
 	EVENTS.send_stop_playlist.connect(unplay_show)
 	EVENTS.playlist_run.connect(deactive_button)
 	EVENTS.exit_playlist.connect(active_button)
+	EVENTS.reset_button_variables.connect(reset_button_variables)
 	print("button id ", id, " ", "idtable ", idtable)
-	buttonCompoVideo.modulate = Color("ffffffff")
+	#buttonCompoVideo.modulate = Color("ffffffff")
 
 func changeButtonIcon(buttonid, texture):
 	if buttonid != id:
@@ -44,7 +46,10 @@ func changeButtonIcon(buttonid, texture):
 		mediaImport = true
 
 func _on_button_compo_video_pressed() -> void:
+	#if alreadymedia == true:
+		#EVENTS.delete_media.emit(id)
 	EVENTS.button_compo.emit(id, idtable)
+	alreadymedia = true
 
 func _on_but_play_pressed() -> void:
 	if mediaImport == false:
@@ -118,3 +123,10 @@ func active_button(ImportTableId):
 	else:
 		butplay.disabled = false
 		butlock.disabled = false
+
+func reset_button_variables(idImport):
+	if id != idImport:
+		pass
+	else:
+		hide = true
+		lock = false

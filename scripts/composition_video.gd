@@ -22,7 +22,7 @@ func _ready() -> void:
 	EVENTS.anim_finish.connect(animation_finish)
 	#EVENTS.anim_finish
 	#window.always_on_top = true
-	print(idtable, " CompoTable")
+	#print(idtable, " CompoTable")
 	EVENTS.check_loop_blend_mode.connect(check_anim_blend_mode_loop)
 
 func add_id_array(id, tableid):

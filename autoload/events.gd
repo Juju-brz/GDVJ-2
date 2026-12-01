@@ -2,24 +2,25 @@ extends Node
 
 ### SIGNALS ###
 
-signal code_pushed(code : String)
+signal code_pushed(code : String)                         #Compile new Shader Code
 #signal color_changed(bg_color: Color)
-signal seleted_changed(is_dragging: bool)
+signal seleted_changed(is_dragging: bool)                 #to delette
 #signal loading_screen(time:float)
 
 ## CODE ##
 #signal send_function(function : String)
 
 ### MEDIA ####
-signal button_compo(id :int)
-signal add_button_compo_icon(id : int , icon: Texture2D)
-signal play_media(id : int)
+signal button_compo(id :int)                               #Active import video with ID to media Import
+signal add_button_compo_icon(id : int , icon: Texture2D)   #create Icon on Button
+signal delete_button_icon
+signal play_media(id : int)                                #Play Media
 signal lock_media(id : int)
-signal add_id_media(id : int, idTable : int)
-signal delete_icon
+signal add_id_media(id : int, idTable : int)               # When animation create assign  an ID
 signal delete_media(id : int)
 signal delete_all_media()
-signal replace_ex_media(id: int)
+signal reset_button_variables(id : int)
+#signal replace_ex_media(id: int)
 signal compotable(idtable: String)
 signal change_blend_mode(index : int, idtable : int)
 signal check_loop_blend_mode(idtable : int)

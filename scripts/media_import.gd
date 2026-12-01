@@ -105,6 +105,9 @@ func on_dir_selected(dir : String):
 	
 	## FOR COMPOSITION ##
 	if boutonComp == true:
+		EVENTS.delete_media.emit(buttonid)
+		EVENTS.deactive_change_color.emit(buttonid)
+		EVENTS.reset_button_variables.emit(buttonid)
 		var texture = new_instance.sprite.sprite_frames.get_frame_texture("default", 0)
 		EVENTS.add_button_compo_icon.emit(buttonid, texture)
 		EVENTS.add_id_media.emit(buttonid, tableid)

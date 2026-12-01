@@ -151,7 +151,7 @@ func delete_image(buttonid):
 		pass
 	else:
 		queue_free()
-		EVENTS.delete_icon.emit(buttonid)
+		EVENTS.delete_button_icon.emit(buttonid)
 
 func assign_id(buttonid, CompoId):
 	if id != null:
@@ -178,13 +178,6 @@ func deactive_color(idTableImport):
 	else:
 		EVENTS.deactive_change_color.emit(id)
 
-#func replay_anim_not_playlist(idTableImport):
-	#if idtable != idTableImport:
-		#pass
-	#else:
-		#self.play()
-		#self.visible = true
-		#playlist = false
 
 func play_anim_in_playlist(idArray, idTableImport, loopTimeImport):
 	if idArray != id || idtable != idTableImport:
@@ -226,8 +219,6 @@ func apply_table_option(idtableimport, looptimeImport, blendmode):
 		loop = looptimeImport
 		blend_mode_condition(blendmode)
 
-
-## BLEND MODE ##
 func blend_mode_condition(index):
 	if index == 0:
 		blend_mode_multiply()
@@ -240,6 +231,8 @@ func blend_mode_condition(index):
 	if index == 4:
 		blend_mode_sub()
 
+
+## BLEND MODE ##
 func blend_mode_multiply():
 	var shader := Shader.new()
 	shader.code = \
