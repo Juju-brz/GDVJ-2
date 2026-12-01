@@ -9,7 +9,6 @@ var idtable
 @export var buttonCompoVideo : Button
 @export var butplay          : Button
 @export var butlock          : Button
-@export var CompositionVideo : Control
 
 var mediaImport : bool = false
 
@@ -28,10 +27,11 @@ func _ready():
 	EVENTS.add_button_compo_icon.connect(changeButtonIcon)
 	EVENTS.delete_icon.connect(delette_icon)
 	EVENTS.delete_all_media.connect(delette_all)
-	EVENTS.active_change_color.connect(active_button)
-	EVENTS.deactive_change_color.connect(deactive_button)
-	EVENTS.send_stop_playlist.connect(deactive_button)
-	
+	EVENTS.active_change_color.connect(play_show)
+	EVENTS.deactive_change_color.connect(unplay_show)
+	EVENTS.send_stop_playlist.connect(unplay_show)
+	EVENTS.playlist_run.connect(deactive_button)
+	EVENTS.exit_playlist.connect(active_button)
 	print("button id ", id, " ", "idtable ", idtable)
 	buttonCompoVideo.modulate = Color("ffffffff")
 
@@ -50,15 +50,15 @@ func _on_but_play_pressed() -> void:
 	if mediaImport == false:
 		pass
 	else:
-		EVENTS.hide_media.emit(id)
+		EVENTS.play_media.emit(id)
 		if hide == false:
 			butplay.text = "PLAY"
 			hide = true
-			deactive_button(id)
+			unplay_show(id)
 		else:
 			butplay.text = "STOP"
 			hide = false
-			active_button(id)
+			play_show(id)
 
 func _on_but_lock_pressed() -> void:
 	if mediaImport == false:
@@ -74,6 +74,7 @@ func _on_but_lock_pressed() -> void:
 
 func _on_but_del_pressed() -> void:
 	EVENTS.delete_media.emit(id)
+	unplay_show(id)
 
 func delette_icon(imageid):
 	if id != imageid:
@@ -90,14 +91,30 @@ func delette_all(importdtableid):
 	else:
 		EVENTS.delete_media.emit(id)
 
-func active_button(ImportId):
+func play_show(ImportId):
 	if id != ImportId:
 		pass
 	else:
 		buttonCompoVideo.modulate = Color(0.916, 0.421, 0.406, 1.0)
 
-func deactive_button(ImportId):
+func unplay_show(ImportId):
 	if id != ImportId:
 		pass
 	else:
 		buttonCompoVideo.modulate = Color("ffffffff")
+
+
+func deactive_button(ImportTableId):
+	if idtable != ImportTableId:
+		pass
+	else:
+		butplay.disabled = true
+		butlock.disabled = true
+
+
+func active_button(ImportTableId):
+	if idtable != ImportTableId:
+		pass
+	else:
+		butplay.disabled = false
+		butlock.disabled = false

@@ -5,7 +5,7 @@ extends Node
 signal code_pushed(code : String)
 #signal color_changed(bg_color: Color)
 signal seleted_changed(is_dragging: bool)
-signal loading_screen(time:float)
+#signal loading_screen(time:float)
 
 ## CODE ##
 #signal send_function(function : String)
@@ -13,7 +13,7 @@ signal loading_screen(time:float)
 ### MEDIA ####
 signal button_compo(id :int)
 signal add_button_compo_icon(id : int , icon: Texture2D)
-signal hide_media(id : int)
+signal play_media(id : int)
 signal lock_media(id : int)
 signal add_id_media(id : int, idTable : int)
 signal delete_icon
@@ -30,7 +30,7 @@ signal anim_play(id : int, idTable : int, looptime : int)
 signal anim_finish(idTable : int)
 signal loop_time(looptime : int, idTable : int)
 signal exit_playlist(idTable : int)
-
+signal playlist_run(idTable : int)
 
 #button
 signal active_change_color(id :int)

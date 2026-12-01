@@ -13,7 +13,6 @@ var lock = false
 var hidebool : bool = true
 
 var id  = null
-
 var idtable = null
 
 ## Playlist ##
@@ -28,16 +27,16 @@ func _init():
 	EVENTS.add_id_media.connect(assign_id)
 
 	if playlist == true:
-		stop_anim(idtable)
+		anim_stop(idtable)
 
 func _ready():
-	EVENTS.hide_media.connect(hide_media)
+	EVENTS.play_media.connect(play_media)
 	EVENTS.lock_media.connect(lock_media)
 	EVENTS.delete_media.connect(delete_image)
-	EVENTS.anim_stop.connect(stop_anim)
+	EVENTS.anim_stop.connect(anim_stop)
 	EVENTS.anim_play.connect(play_anim_in_playlist)
 	EVENTS.loop_time.connect(new_loop_time)
-	EVENTS.exit_playlist.connect(replay_anim_not_playlist)
+	EVENTS.exit_playlist.connect(anim_stop)
 	EVENTS.send_stop_playlist.connect(deactive_color)
 	EVENTS.change_blend_mode.connect(change_blend_mode)
 
@@ -113,9 +112,6 @@ func bring_to_front() -> void:
 func send_to_back() -> void:
 	get_parent().move_child(self, +1)  
 
-func _on_color_changed(bg_color: Color) -> void:
-	sprite.material.set_shader_parameter("blend_color", bg_color)
-
 func get_sprite_rect() -> Rect2:
 	if sprite_frames == null:
 		return Rect2()
@@ -128,16 +124,18 @@ func get_sprite_rect() -> Rect2:
 	return Rect2(top_left + offset, size)
 
 ### BUTTON OPTION FUNCS ###
-func hide_media(buttonid):
+func play_media(buttonid):
 	if buttonid != id:
 		pass
 	else:
 		if hidebool == false:
 			self.visible = false
 			hidebool = true
+			self.stop()
 		else:
 			self.visible = true
 			hidebool = false
+			self.play()
 
 func lock_media(buttonid):
 	if buttonid != id:
@@ -163,7 +161,7 @@ func assign_id(buttonid, CompoId):
 		idtable = CompoId
 		print( "Scene Animation" ,"id image ", id, " "," id table " , idtable)
 
-func stop_anim(idtableImport):
+func anim_stop(idtableImport):
 	if idtable != idtableImport: #|| : ### BUG HERE
 		print("stop anim pass ", idtable)
 		pass
@@ -180,13 +178,13 @@ func deactive_color(idTableImport):
 	else:
 		EVENTS.deactive_change_color.emit(id)
 
-func replay_anim_not_playlist(idTableImport):
-	if idtable != idTableImport:
-		pass
-	else:
-		self.play()
-		self.visible = true
-		playlist = false
+#func replay_anim_not_playlist(idTableImport):
+	#if idtable != idTableImport:
+		#pass
+	#else:
+		#self.play()
+		#self.visible = true
+		#playlist = false
 
 func play_anim_in_playlist(idArray, idTableImport, loopTimeImport):
 	if idArray != id || idtable != idTableImport:
@@ -204,7 +202,7 @@ func _on_animation_looped() -> void:
 	if playlist == true:
 		if turn >= loop:
 			EVENTS.anim_finish.emit(idtable)
-			stop_anim(idtable)
+			anim_stop(idtable)
 			turn = 1
 		else:
 			turn += 1
@@ -214,7 +212,6 @@ func new_loop_time(looptime : int, idTableImport):
 		pass
 	else:
 		loop = looptime
-		#print(loop)
 
 func change_blend_mode(index, idtableImport):
 	if idtable != idtableImport:
@@ -226,11 +223,11 @@ func apply_table_option(idtableimport, looptimeImport, blendmode):
 	if idtable != idtableimport:
 		pass
 	else:
-		#print("if its dont works I will slepp now !!!")
 		loop = looptimeImport
 		blend_mode_condition(blendmode)
 
 
+## BLEND MODE ##
 func blend_mode_condition(index):
 	if index == 0:
 		blend_mode_multiply()

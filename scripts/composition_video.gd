@@ -47,6 +47,7 @@ func playlist_on():
 	else:
 		while stop_playlist == false:
 			EVENTS.anim_stop.emit(idtable)
+			EVENTS.playlist_run.emit(idtable)
 			for i in numberanim:
 				print(i)
 				EVENTS.anim_play.emit(i, idtable, looptime)
