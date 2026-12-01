@@ -98,16 +98,17 @@ func on_dir_selected(dir : String):
 	add_child(new_instance)
 	new_instance.sprite_frames = frames
 	new_instance.position = Vector2(640, 360)
+	
+	# to change #
 	new_instance.play("default")
+	new_instance.hide()
 	
 	## FOR COMPOSITION ##
 	if boutonComp == true:
 		var texture = new_instance.sprite.sprite_frames.get_frame_texture("default", 0)
 		EVENTS.add_button_compo_icon.emit(buttonid, texture)
-		
 		EVENTS.add_id_media.emit(buttonid, tableid)
 		EVENTS.check_loop_blend_mode.emit(tableid)
-		#EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
 		boutonComp = false
 
 func _on_button_image_pressed() -> void:

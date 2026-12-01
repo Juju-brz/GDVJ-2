@@ -10,7 +10,7 @@ var is_selected := false
 @onready var sprite
 var zoom_mode = false
 var lock = false
-var hidebool : bool = false
+var hidebool : bool = true
 
 var id  = null
 

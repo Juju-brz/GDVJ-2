@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ce8tr5mqmvj21" path="res://scripts/button_compo_video.gd" id="1_1u025"]
 
-[node name="ButtonCompoVideo" type="Control" unique_id=844080507 node_paths=PackedStringArray("buttonCompoVideo", "buthide", "butlock")]
+[node name="ButtonCompoVideo" type="Control" unique_id=844080507 node_paths=PackedStringArray("buttonCompoVideo", "butplay", "butlock")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 script = ExtResource("1_1u025")
 buttonCompoVideo = NodePath("VBoxContainer/ButtonCompoVideo")
-buthide = NodePath("VBoxContainer/HBoxContainer/ButHide")
+butplay = NodePath("VBoxContainer/HBoxContainer/ButPlay")
 butlock = NodePath("VBoxContainer/HBoxContainer/ButLock")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1483932995]
@@ -31,10 +31,10 @@ metadata/_edit_use_anchors_ = true
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=841086749]
 layout_mode = 2
 
-[node name="ButHide" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=7379888]
+[node name="ButPlay" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=7379888]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "HIDE"
+text = "PLAY"
 
 [node name="ButLock" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1924441391]
 layout_mode = 2
@@ -47,6 +47,6 @@ size_flags_horizontal = 3
 text = "DELETE"
 
 [connection signal="pressed" from="VBoxContainer/ButtonCompoVideo" to="." method="_on_button_compo_video_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/ButHide" to="." method="_on_but_hide_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ButPlay" to="." method="_on_but_play_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/ButLock" to="." method="_on_but_lock_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/ButDel" to="." method="_on_but_del_pressed"]

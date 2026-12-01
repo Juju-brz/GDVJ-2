@@ -7,14 +7,14 @@ static var next_id := 0
 var id: int
 var idtable
 @export var buttonCompoVideo : Button
-@export var buthide          : Button
+@export var butplay          : Button
 @export var butlock          : Button
 @export var CompositionVideo : Control
 
 var mediaImport : bool = false
 
 #Control Media
-var hide : bool        = false
+var hide : bool        = true
 var lock : bool        = false
 
 
@@ -46,17 +46,19 @@ func changeButtonIcon(buttonid, texture):
 func _on_button_compo_video_pressed() -> void:
 	EVENTS.button_compo.emit(id, idtable)
 
-func _on_but_hide_pressed() -> void:
+func _on_but_play_pressed() -> void:
 	if mediaImport == false:
 		pass
 	else:
 		EVENTS.hide_media.emit(id)
 		if hide == false:
-			buthide.text = "UNHIDE"
+			butplay.text = "PLAY"
 			hide = true
+			deactive_button(id)
 		else:
-			buthide.text = "HIDE"
+			butplay.text = "STOP"
 			hide = false
+			active_button(id)
 
 func _on_but_lock_pressed() -> void:
 	if mediaImport == false:
@@ -80,7 +82,7 @@ func delette_icon(imageid):
 		buttonCompoVideo.icon = null
 		mediaImport = false
 		butlock.text = "LOCK"
-		buthide.text = "HIDE"
+		butplay.text = "PLAY"
 
 func delette_all(importdtableid):
 	if idtable != importdtableid:

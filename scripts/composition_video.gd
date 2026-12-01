@@ -53,8 +53,6 @@ func playlist_on():
 				await local_anim_finish
 
 
-
-
 func animation_finish(idtableImport):
 	if idtable != idtableImport:
 		pass
