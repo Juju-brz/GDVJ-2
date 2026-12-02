@@ -62,19 +62,15 @@ func _input(event):
 				is_selected = false 
 		else:
 			is_dragging = false
-			## TEST ##
-			if is_selected == false:
-				EVENTS.seleted_changed.emit(is_dragging)
-				print("emit signal is not selected")
-		
+
 	if is_selected:
 		if Input.is_action_just_pressed("media_lock"):
 			if lock == true:
 				lock = false
-				print(lock)
+				#print(lock)
 			else:
 				lock = true
-				print(lock)
+				#print(lock)
 		
 		if lock == true:
 			pass

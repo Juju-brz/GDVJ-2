@@ -10,9 +10,8 @@ var idtable
 ### FUNCTIONS ###
 
 func _ready() -> void:
-	EVENTS.compotable.connect(cliptable_id)
+	#EVENTS.compotable.connect(cliptable_id)
 	idtable = compoVideo.idtable
-	#print("truc", idtable)
 	
 	for i in range(4):
 		create_buttonComp()
@@ -26,6 +25,6 @@ func create_buttonComp():
 	b.idtable = idtable
 	add_child(b)
 
-func cliptable_id():
-	print("cliptable id")
-	pass
+#func cliptable_id():
+	#print("cliptable id")
+	#pass

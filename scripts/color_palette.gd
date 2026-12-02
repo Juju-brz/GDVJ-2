@@ -1,8 +1,6 @@
 extends Control
 
-
 @export var color_picker : ColorPicker
-
 
 func _on_button_pressed() -> void:
 	var c: Color = color_picker.color

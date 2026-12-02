@@ -7,15 +7,14 @@ static var next_id := 0
 var id: int
 var idtable
 @export var buttonCompoVideo : Button
-@export var buthide          : Button
+@export var butplay          : Button
 @export var butlock          : Button
-@export var CompositionVideo : Control
 
 var mediaImport : bool = false
 
 #Control Media
-var hide : bool        = false
-var lock : bool        = false
+var play : bool        = true
+var lock : bool        = true
 
 
 ### FUNCTIONS ###
@@ -26,13 +25,17 @@ func _init():
 
 func _ready():
 	EVENTS.add_button_compo_icon.connect(changeButtonIcon)
-	EVENTS.delete_icon.connect(delette_icon)
+	EVENTS.delete_button_icon.connect(delette_icon)
 	EVENTS.delete_all_media.connect(delette_all)
-	EVENTS.active_change_color.connect(active_button)
-	EVENTS.deactive_change_color.connect(deactive_button)
-	
+	EVENTS.active_change_color.connect(play_show)
+	EVENTS.deactive_change_color.connect(unplay_show)
+	EVENTS.send_stop_playlist.connect(unplay_show)
+	EVENTS.playlist_run.connect(deactive_button)
+	EVENTS.exit_playlist.connect(playlist_finish)
+	EVENTS.reset_button_variables.connect(reset_button_variables)
+	#EVENTS.playlist_finish.connect(playlist_finish)
 	print("button id ", id, " ", "idtable ", idtable)
-	buttonCompoVideo.modulate = Color("ffffffff")
+	#buttonCompoVideo.modulate = Color("ffffffff")
 
 func changeButtonIcon(buttonid, texture):
 	if buttonid != id:
@@ -45,32 +48,38 @@ func changeButtonIcon(buttonid, texture):
 func _on_button_compo_video_pressed() -> void:
 	EVENTS.button_compo.emit(id, idtable)
 
-func _on_but_hide_pressed() -> void:
+func _on_but_play_pressed() -> void:
 	if mediaImport == false:
 		pass
 	else:
-		EVENTS.hide_media.emit(id)
-		if hide == false:
-			buthide.text = "UNHIDE"
-			hide = true
+		EVENTS.play_media.emit(id) ## TO ADD send boolean value for more secure
+		if play == false:
+			butplay.text = "PLAY"
+			play = true
+			unplay_show(id)
 		else:
-			buthide.text = "HIDE"
-			hide = false
+			butplay.text = "STOP"
+			play = false
+			play_show(id)
 
 func _on_but_lock_pressed() -> void:
 	if mediaImport == false:
 		pass
 	else:
-		EVENTS.lock_media.emit(id)
-		if lock == false:
-			butlock.text = "UNLOCK"
-			lock = true
+		if play == true:
+			pass
 		else:
-			butlock.text = "LOCK"
-			lock = false
+			EVENTS.lock_media.emit(id)  ## TO ADD send boolean value for more secure
+			if lock == false:
+				butlock.text = "LOCK"
+				lock = true
+			else:
+				butlock.text = "UNLOCK"
+				lock = false
 
 func _on_but_del_pressed() -> void:
 	EVENTS.delete_media.emit(id)
+	unplay_show(id)
 
 func delette_icon(imageid):
 	if id != imageid:
@@ -78,8 +87,9 @@ func delette_icon(imageid):
 	else:
 		buttonCompoVideo.icon = null
 		mediaImport = false
-		butlock.text = "LOCK"
-		buthide.text = "HIDE"
+		butlock.text = "UNLOCK"
+		butplay.text = "PLAY"
+		lock = true
 
 func delette_all(importdtableid):
 	if idtable != importdtableid:
@@ -87,14 +97,46 @@ func delette_all(importdtableid):
 	else:
 		EVENTS.delete_media.emit(id)
 
-func active_button(ImportId):
+func play_show(ImportId):
 	if id != ImportId:
 		pass
 	else:
 		buttonCompoVideo.modulate = Color(0.916, 0.421, 0.406, 1.0)
 
-func deactive_button(ImportId):
+func unplay_show(ImportId):
 	if id != ImportId:
 		pass
 	else:
 		buttonCompoVideo.modulate = Color("ffffffff")
+
+
+func deactive_button(ImportTableId):
+	if idtable != ImportTableId:
+		pass
+	else:
+		butplay.disabled = true
+		butlock.disabled = true
+		
+
+
+func active_button(ImportTableId):
+	if idtable != ImportTableId:
+		pass
+	else:
+		butplay.disabled = false
+		butlock.disabled = false
+
+func reset_button_variables(idImport):
+	if id != idImport:
+		pass
+	else:
+		play = true
+		lock = false
+		
+func playlist_finish(ImportTableId):
+	if ImportTableId != idtable:
+		pass
+	else:
+		butlock.text = "UNLOCK"
+		butplay.text = "PLAY"
+		active_button(ImportTableId)

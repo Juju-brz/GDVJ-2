@@ -9,61 +9,49 @@ var drag_offset := Vector2.ZERO
 var is_selected := false
 @onready var sprite
 var zoom_mode = false
-var lock = false
-var hidebool : bool = false
+var lock = true
+var hidebool : bool = true
 
+## id ##
 var id  = null
-
 var idtable = null
 
 ## Playlist ##
 var loop = 1
 var turn = 1
 var play_playlist = false
-var playlist = false
+var playlist_active = false
 
 ### FUNCTIONS ###
 
 func _init():
 	EVENTS.add_id_media.connect(assign_id)
 
-	if playlist == true:
-		stop_anim(idtable)
+	if playlist_active == true:
+		anim_stop(idtable)
+
+func assign_id(buttonid, CompoId):
+	if id != null:
+		pass
+	else:
+		id = buttonid
+		idtable = CompoId
+		print( "Scene Animation" ,"id image ", id, " "," id table " , idtable)
 
 func _ready():
-	EVENTS.hide_media.connect(hide_media)
+	EVENTS.play_media.connect(play_media)
 	EVENTS.lock_media.connect(lock_media)
 	EVENTS.delete_media.connect(delete_image)
-	EVENTS.anim_stop.connect(stop_anim)
+	EVENTS.anim_stop.connect(anim_stop)
 	EVENTS.anim_play.connect(play_anim_in_playlist)
 	EVENTS.loop_time.connect(new_loop_time)
-	EVENTS.exit_playlist.connect(replay_anim_not_playlist)
+	EVENTS.exit_playlist.connect(exit_playlist)
 	EVENTS.send_stop_playlist.connect(deactive_color)
 	EVENTS.change_blend_mode.connect(change_blend_mode)
+	EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
 
 	sprite = self
 	set_process_input(true)
-	#GLOBAL.color_changed.connect(_on_color_changed)
-	
-	#### MULTIPLY BLEND MODE ###
-	#var shader := Shader.new()
-	#shader.code = """
-#shader_type canvas_item;
-#render_mode blend_mul;
-#
-#void fragment() {
-	#vec4 c = texture(TEXTURE, UV);
-	#COLOR = vec4(mix(vec3(1.0), c.rgb, c.a), 1.0);
-#}
-#"""
-	#var mat := ShaderMaterial.new()
-	#mat.shader = shader
-	#material = mat
-	#### MULTIPLY BLEND MODE ###
-	
-	#print("anim id table", idtable) ### its fucking null !!!
-	#EVENTS.check_loop_blend_mode.emit(idtable)
-	EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
 
 func _input(event):
 	if Input.is_action_just_pressed("media_change_mode"):
@@ -133,9 +121,6 @@ func bring_to_front() -> void:
 func send_to_back() -> void:
 	get_parent().move_child(self, +1)  
 
-func _on_color_changed(bg_color: Color) -> void:
-	sprite.material.set_shader_parameter("blend_color", bg_color)
-
 func get_sprite_rect() -> Rect2:
 	if sprite_frames == null:
 		return Rect2()
@@ -148,16 +133,18 @@ func get_sprite_rect() -> Rect2:
 	return Rect2(top_left + offset, size)
 
 ### BUTTON OPTION FUNCS ###
-func hide_media(buttonid):
+func play_media(buttonid):
 	if buttonid != id:
 		pass
 	else:
 		if hidebool == false:
 			self.visible = false
 			hidebool = true
+			self.stop()
 		else:
 			self.visible = true
 			hidebool = false
+			self.play()
 
 func lock_media(buttonid):
 	if buttonid != id:
@@ -173,18 +160,10 @@ func delete_image(buttonid):
 		pass
 	else:
 		queue_free()
-		EVENTS.delete_icon.emit(buttonid)
+		EVENTS.delete_button_icon.emit(buttonid)
 
-func assign_id(buttonid, CompoId):
-	if id != null:
-		pass
-	else:
-		id = buttonid
-		idtable = CompoId
-		print( "Scene Animation" ,"id image ", id, " "," id table " , idtable)
-
-func stop_anim(idtableImport):
-	if idtable != idtableImport: #|| : ### BUG HERE
+func anim_stop(idtableImport):
+	if idtable != idtableImport:
 		print("stop anim pass ", idtable)
 		pass
 	else:
@@ -199,22 +178,14 @@ func deactive_color(idTableImport):
 		pass
 	else:
 		EVENTS.deactive_change_color.emit(id)
-
-func replay_anim_not_playlist(idTableImport):
-	if idtable != idTableImport:
-		pass
-	else:
-		self.play()
-		self.visible = true
-		playlist = false
+		playlist_active = false
 
 func play_anim_in_playlist(idArray, idTableImport, loopTimeImport):
 	if idArray != id || idtable != idTableImport:
-		print("pass", id)
 		pass
 	else:
 		loop = loopTimeImport
-		playlist = true
+		playlist_active = true
 		self.visible = true
 		self.play()
 		play_playlist = true
@@ -222,10 +193,10 @@ func play_anim_in_playlist(idArray, idTableImport, loopTimeImport):
 		EVENTS.active_change_color.emit(id)
 
 func _on_animation_looped() -> void:
-	if playlist == true:
+	if playlist_active == true:
 		if turn >= loop:
-			EVENTS.anim_finish.emit(idtable)
-			stop_anim(idtable)
+			EVENTS.anim_finish.emit(idtable, id)
+			anim_stop(idtable)
 			turn = 1
 		else:
 			turn += 1
@@ -235,7 +206,6 @@ func new_loop_time(looptime : int, idTableImport):
 		pass
 	else:
 		loop = looptime
-		#print(loop)
 
 func change_blend_mode(index, idtableImport):
 	if idtable != idtableImport:
@@ -247,10 +217,8 @@ func apply_table_option(idtableimport, looptimeImport, blendmode):
 	if idtable != idtableimport:
 		pass
 	else:
-		#print("if its dont works I will slepp now !!!")
 		loop = looptimeImport
 		blend_mode_condition(blendmode)
-
 
 func blend_mode_condition(index):
 	if index == 0:
@@ -264,6 +232,19 @@ func blend_mode_condition(index):
 	if index == 4:
 		blend_mode_sub()
 
+func exit_playlist(idTableImport):
+	if idtable != idTableImport:
+		pass
+	else:
+		anim_stop(idtable)
+		#play_playlist = false
+		playlist_active = false
+		deactive_color(idtable)
+		#EVENTS.playlist_finish.emit(idtable)
+		#lock =false
+
+
+## BLEND MODE ##
 func blend_mode_multiply():
 	var shader := Shader.new()
 	shader.code = \
