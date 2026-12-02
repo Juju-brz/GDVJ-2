@@ -21,4 +21,3 @@ Backspace = Delette Media
 mouse wheel = rotate / zoom
 
 ALT = change mode  for mouse wheel
-

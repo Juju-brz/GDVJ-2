@@ -12,6 +12,7 @@ var zoom_mode = false
 var lock = true
 var hidebool : bool = true
 
+## id ##
 var id  = null
 var idtable = null
 
@@ -19,15 +20,23 @@ var idtable = null
 var loop = 1
 var turn = 1
 var play_playlist = false
-var playlist = false
+var playlist_active = false
 
 ### FUNCTIONS ###
 
 func _init():
 	EVENTS.add_id_media.connect(assign_id)
 
-	if playlist == true:
+	if playlist_active == true:
 		anim_stop(idtable)
+
+func assign_id(buttonid, CompoId):
+	if id != null:
+		pass
+	else:
+		id = buttonid
+		idtable = CompoId
+		print( "Scene Animation" ,"id image ", id, " "," id table " , idtable)
 
 func _ready():
 	EVENTS.play_media.connect(play_media)
@@ -39,10 +48,10 @@ func _ready():
 	EVENTS.exit_playlist.connect(exit_playlist)
 	EVENTS.send_stop_playlist.connect(deactive_color)
 	EVENTS.change_blend_mode.connect(change_blend_mode)
+	EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
 
 	sprite = self
 	set_process_input(true)
-	EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
 
 func _input(event):
 	if Input.is_action_just_pressed("media_change_mode"):
@@ -153,14 +162,6 @@ func delete_image(buttonid):
 		queue_free()
 		EVENTS.delete_button_icon.emit(buttonid)
 
-func assign_id(buttonid, CompoId):
-	if id != null:
-		pass
-	else:
-		id = buttonid
-		idtable = CompoId
-		print( "Scene Animation" ,"id image ", id, " "," id table " , idtable)
-
 func anim_stop(idtableImport):
 	if idtable != idtableImport:
 		print("stop anim pass ", idtable)
@@ -177,14 +178,14 @@ func deactive_color(idTableImport):
 		pass
 	else:
 		EVENTS.deactive_change_color.emit(id)
-		playlist = false
+		playlist_active = false
 
 func play_anim_in_playlist(idArray, idTableImport, loopTimeImport):
 	if idArray != id || idtable != idTableImport:
 		pass
 	else:
 		loop = loopTimeImport
-		playlist = true
+		playlist_active = true
 		self.visible = true
 		self.play()
 		play_playlist = true
@@ -192,7 +193,7 @@ func play_anim_in_playlist(idArray, idTableImport, loopTimeImport):
 		EVENTS.active_change_color.emit(id)
 
 func _on_animation_looped() -> void:
-	if playlist == true:
+	if playlist_active == true:
 		if turn >= loop:
 			EVENTS.anim_finish.emit(idtable, id)
 			anim_stop(idtable)
@@ -236,11 +237,12 @@ func exit_playlist(idTableImport):
 		pass
 	else:
 		anim_stop(idtable)
-		play_playlist = false
+		#play_playlist = false
+		playlist_active = false
 		deactive_color(idtable)
 		#EVENTS.playlist_finish.emit(idtable)
 		#lock =false
-	
+
 
 ## BLEND MODE ##
 func blend_mode_multiply():
