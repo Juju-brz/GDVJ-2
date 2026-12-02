@@ -16,7 +16,6 @@ var mediaImport : bool = false
 var play : bool        = true
 var lock : bool        = true
 
-var alreadymedia = false
 
 ### FUNCTIONS ###
 
@@ -47,10 +46,7 @@ func changeButtonIcon(buttonid, texture):
 		mediaImport = true
 
 func _on_button_compo_video_pressed() -> void:
-	#if alreadymedia == true:
-		#EVENTS.delete_media.emit(id)
 	EVENTS.button_compo.emit(id, idtable)
-	alreadymedia = true
 
 func _on_but_play_pressed() -> void:
 	if mediaImport == false:
