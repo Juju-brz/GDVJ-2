@@ -39,7 +39,7 @@ text = "PLAY"
 [node name="ButLock" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1924441391]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "LOCK"
+text = "UNLOCK"
 
 [node name="ButDel" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=948206787]
 layout_mode = 2

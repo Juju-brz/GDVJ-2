@@ -21,8 +21,6 @@ func _ready() -> void:
 	EVENTS.delete_media.connect(delete_id_array)
 	EVENTS.anim_finish.connect(animation_finish)
 	#EVENTS.anim_finish
-	#window.always_on_top = true
-	#print(idtable, " CompoTable")
 	EVENTS.check_loop_blend_mode.connect(check_anim_blend_mode_loop)
 
 func add_id_array(id, tableid):
@@ -107,8 +105,6 @@ func _on_blend_mode_option_but_item_selected(index: int) -> void:
 
 func check_anim_blend_mode_loop(importtableid):
 	if idtable != importtableid:
-		#print("why its dont works !!!!") 
 		pass
 	else:
-		#print("UUUNIX FOR LIFE !!!")
 		EVENTS.checkloop_blend_mode_answer.emit(idtable, looptime, blendmode )

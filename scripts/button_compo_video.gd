@@ -13,8 +13,8 @@ var idtable
 var mediaImport : bool = false
 
 #Control Media
-var hide : bool        = true
-var lock : bool        = false
+var play : bool        = true
+var lock : bool        = true
 
 var alreadymedia = false
 
@@ -32,8 +32,9 @@ func _ready():
 	EVENTS.deactive_change_color.connect(unplay_show)
 	EVENTS.send_stop_playlist.connect(unplay_show)
 	EVENTS.playlist_run.connect(deactive_button)
-	EVENTS.exit_playlist.connect(active_button)
+	EVENTS.exit_playlist.connect(playlist_finish)
 	EVENTS.reset_button_variables.connect(reset_button_variables)
+	#EVENTS.playlist_finish.connect(playlist_finish)
 	print("button id ", id, " ", "idtable ", idtable)
 	#buttonCompoVideo.modulate = Color("ffffffff")
 
@@ -55,27 +56,30 @@ func _on_but_play_pressed() -> void:
 	if mediaImport == false:
 		pass
 	else:
-		EVENTS.play_media.emit(id)
-		if hide == false:
+		EVENTS.play_media.emit(id) ## TO ADD send boolean value for more secure
+		if play == false:
 			butplay.text = "PLAY"
-			hide = true
+			play = true
 			unplay_show(id)
 		else:
 			butplay.text = "STOP"
-			hide = false
+			play = false
 			play_show(id)
 
 func _on_but_lock_pressed() -> void:
 	if mediaImport == false:
 		pass
 	else:
-		EVENTS.lock_media.emit(id)
-		if lock == false:
-			butlock.text = "UNLOCK"
-			lock = true
+		if play == true:
+			pass
 		else:
-			butlock.text = "LOCK"
-			lock = false
+			EVENTS.lock_media.emit(id)  ## TO ADD send boolean value for more secure
+			if lock == false:
+				butlock.text = "LOCK"
+				lock = true
+			else:
+				butlock.text = "UNLOCK"
+				lock = false
 
 func _on_but_del_pressed() -> void:
 	EVENTS.delete_media.emit(id)
@@ -87,8 +91,9 @@ func delette_icon(imageid):
 	else:
 		buttonCompoVideo.icon = null
 		mediaImport = false
-		butlock.text = "LOCK"
+		butlock.text = "UNLOCK"
 		butplay.text = "PLAY"
+		lock = true
 
 func delette_all(importdtableid):
 	if idtable != importdtableid:
@@ -115,6 +120,7 @@ func deactive_button(ImportTableId):
 	else:
 		butplay.disabled = true
 		butlock.disabled = true
+		
 
 
 func active_button(ImportTableId):
@@ -128,5 +134,13 @@ func reset_button_variables(idImport):
 	if id != idImport:
 		pass
 	else:
-		hide = true
+		play = true
 		lock = false
+		
+func playlist_finish(ImportTableId):
+	if ImportTableId != idtable:
+		pass
+	else:
+		butlock.text = "UNLOCK"
+		butplay.text = "PLAY"
+		active_button(ImportTableId)

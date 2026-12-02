@@ -9,7 +9,7 @@ var drag_offset := Vector2.ZERO
 var is_selected := false
 @onready var sprite
 var zoom_mode = false
-var lock = false
+var lock = true
 var hidebool : bool = true
 
 var id  = null
@@ -36,7 +36,7 @@ func _ready():
 	EVENTS.anim_stop.connect(anim_stop)
 	EVENTS.anim_play.connect(play_anim_in_playlist)
 	EVENTS.loop_time.connect(new_loop_time)
-	EVENTS.exit_playlist.connect(anim_stop)
+	EVENTS.exit_playlist.connect(exit_playlist)
 	EVENTS.send_stop_playlist.connect(deactive_color)
 	EVENTS.change_blend_mode.connect(change_blend_mode)
 
@@ -179,7 +179,6 @@ func deactive_color(idTableImport):
 		EVENTS.deactive_change_color.emit(id)
 		playlist = false
 
-
 func play_anim_in_playlist(idArray, idTableImport, loopTimeImport):
 	if idArray != id || idtable != idTableImport:
 		pass
@@ -232,6 +231,14 @@ func blend_mode_condition(index):
 	if index == 4:
 		blend_mode_sub()
 
+func exit_playlist(idTableImport):
+	if idtable != idTableImport:
+		pass
+	else:
+		anim_stop(idtable)
+		#EVENTS.playlist_finish.emit(idtable)
+		#lock =false
+	
 
 ## BLEND MODE ##
 func blend_mode_multiply():

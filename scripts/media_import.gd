@@ -15,7 +15,7 @@ const AnimScene = preload("res://scenes/Animation.tscn")
 
 var boutonComp = false
 var buttonid = null
-var tableid = null
+var tableid  = null
 
 ### FUNCTIONS ###
 
