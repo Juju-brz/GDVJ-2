@@ -20,20 +20,20 @@ signal add_id_media(id : int, idTable : int)               # When animation crea
 signal delete_media(id : int)
 signal delete_all_media()
 signal reset_button_variables(id : int)
-#signal replace_ex_media(id: int)
 signal compotable(idtable: String)                     #verify is useful
 signal change_blend_mode(index : int, idtable : int)
 signal check_loop_blend_mode(idtable : int)
 signal checkloop_blend_mode_answer(idtable : int, loop : int , BlendMode: int)
 
+#signal deactive_other_button()
+
 # Playlist #
 signal anim_stop(idtable : int)
 signal anim_play(id : int, idTable : int, looptime : int)
-signal anim_finish(idTable : int)
+signal anim_finish(idTable : int, id : int)
 signal loop_time(looptime : int, idTable : int)
 signal exit_playlist(idTable : int)
 signal playlist_run(idTable : int)
-#signal playlist_finish(idTable : int)
 
 # button #
 signal active_change_color(id :int)

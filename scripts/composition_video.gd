@@ -2,18 +2,21 @@ extends Control
 
 ### VARIABLES ###
 
-var numberanim : Array
-var animplay = false
 
-var looptime : int
-var playlist = false
-var stop_playlist = false
+#var animplay      = false
+
 
 @export var window : Window
 var idtable : int
 var blendmode : int = 0
 
-signal local_anim_finish
+# Playlist
+var playing_clip_on_Playlist : int
+signal local_signal_anim_finish
+var playlist      = false
+var stop_playlist = false
+var numberanim : Array
+var looptime : int
 ### FUNCTIONS ###
 
 func _ready() -> void:
@@ -43,20 +46,24 @@ func playlist_on():
 	if numberanim.is_empty():
 		pass
 	else:
+		EVENTS.anim_stop.emit(idtable)
+		EVENTS.playlist_run.emit(idtable) 
 		while stop_playlist == false:
-			EVENTS.anim_stop.emit(idtable)
-			EVENTS.playlist_run.emit(idtable)
+			### INITIALIZATION OF LOOP 
 			for i in numberanim:
 				print(i)
+				playing_clip_on_Playlist = i
 				EVENTS.anim_play.emit(i, idtable, looptime)
-				await local_anim_finish
+				await local_signal_anim_finish
 
 
-func animation_finish(idtableImport):
-	if idtable != idtableImport:
+
+func animation_finish(idtableImport, idImport):
+	if idtable != idtableImport || playing_clip_on_Playlist != idImport:
 		pass
 	else:
-		local_anim_finish.emit()
+		print("anim finish ",idtableImport, idImport )
+		local_signal_anim_finish.emit()
 
 ## REORGANIZE ARRAY ANIM ##
 func quicksort(list: Array):

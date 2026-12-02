@@ -194,7 +194,7 @@ func play_anim_in_playlist(idArray, idTableImport, loopTimeImport):
 func _on_animation_looped() -> void:
 	if playlist == true:
 		if turn >= loop:
-			EVENTS.anim_finish.emit(idtable)
+			EVENTS.anim_finish.emit(idtable, id)
 			anim_stop(idtable)
 			turn = 1
 		else:
@@ -236,6 +236,8 @@ func exit_playlist(idTableImport):
 		pass
 	else:
 		anim_stop(idtable)
+		play_playlist = false
+		deactive_color(idtable)
 		#EVENTS.playlist_finish.emit(idtable)
 		#lock =false
 	

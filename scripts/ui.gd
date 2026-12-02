@@ -26,17 +26,6 @@ func _on_check_code_toggled(toggled_on: bool) -> void:
 func _on_check_function_toggled(toggled_on: bool) -> void:
 	function.visible = toggled_on
 
-#func _receive_signal(selected : bool):
-	#if selected:
-		##print("receive signal is selected")
-		#test.show()
-		#selected_media == true
-	#else:
-	##BUG BECAUSE WHEN YOU CLICK NOt ON ZONE NO MEDIA RECIEVE SIGNAL WITHOUT EMIT
-	##BECAUSE selected == false
-		##print("receive signal is not selected")
-		#test.hide()
-
 
 func _on_button_comp_videos_pressed() -> void:
 	var b = comp_video.instantiate()
