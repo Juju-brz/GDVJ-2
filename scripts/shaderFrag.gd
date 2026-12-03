@@ -28,7 +28,6 @@ func _on_execute_pressed() -> void:
 	var mat := texRect.material as ShaderMaterial
 	mat.set_shader_parameter("BPM", GLOBAL.BPM)
 
-	
 
 func insert_functions_lib(start_line: int = 2):
 	var dir = GLOBAL.funcdir

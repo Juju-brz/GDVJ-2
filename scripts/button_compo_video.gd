@@ -29,11 +29,10 @@ func _ready():
 	EVENTS.delete_all_media.connect(delette_all)
 	EVENTS.active_change_color.connect(play_show)
 	EVENTS.deactive_change_color.connect(unplay_show)
-	EVENTS.send_stop_playlist.connect(unplay_show)
+	#EVENTS.send_stop_playlist.connect(unplay_show)
 	EVENTS.playlist_run.connect(deactive_button)
 	EVENTS.exit_playlist.connect(playlist_finish)
 	EVENTS.reset_button_variables.connect(reset_button_variables)
-	#EVENTS.playlist_finish.connect(playlist_finish)
 	print("button id ", id, " ", "idtable ", idtable)
 	#buttonCompoVideo.modulate = Color("ffffffff")
 
@@ -109,6 +108,11 @@ func unplay_show(ImportId):
 	else:
 		buttonCompoVideo.modulate = Color("ffffffff")
 
+func unplay_show_table(Importidtable):
+	if idtable != Importidtable:
+		pass
+	else:
+		buttonCompoVideo.modulate = Color("ffffffff")
 
 func deactive_button(ImportTableId):
 	if idtable != ImportTableId:
@@ -140,3 +144,4 @@ func playlist_finish(ImportTableId):
 		butlock.text = "UNLOCK"
 		butplay.text = "PLAY"
 		active_button(ImportTableId)
+		unplay_show_table(ImportTableId)

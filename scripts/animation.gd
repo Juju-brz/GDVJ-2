@@ -46,7 +46,7 @@ func _ready():
 	EVENTS.anim_play.connect(play_anim_in_playlist)
 	EVENTS.loop_time.connect(new_loop_time)
 	EVENTS.exit_playlist.connect(exit_playlist)
-	EVENTS.send_stop_playlist.connect(deactive_color)
+	#EVENTS.send_stop_playlist.connect(deactive_color)
 	EVENTS.change_blend_mode.connect(change_blend_mode)
 	EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
 
@@ -132,6 +132,13 @@ func get_sprite_rect() -> Rect2:
 	var top_left := -size * 0.5 if centered else Vector2.ZERO
 	return Rect2(top_left + offset, size)
 
+func deactive_color(idTableImport):
+	if idtable != idTableImport:
+		pass
+	else:
+		EVENTS.deactive_change_color.emit(id)
+		playlist_active = false
+
 ### BUTTON OPTION FUNCS ###
 func play_media(buttonid):
 	if buttonid != id:
@@ -168,18 +175,13 @@ func anim_stop(idtableImport):
 		pass
 	else:
 		self.stop()
-		self.visible = false
+		self.visible  = false
 		play_playlist = false
-		lock = true
+		lock          = true
 		EVENTS.deactive_change_color.emit(id)
 
-func deactive_color(idTableImport):
-	if idtable != idTableImport:
-		pass
-	else:
-		EVENTS.deactive_change_color.emit(id)
-		playlist_active = false
 
+#### PLAYLIST ###
 func play_anim_in_playlist(idArray, idTableImport, loopTimeImport):
 	if idArray != id || idtable != idTableImport:
 		pass
@@ -207,6 +209,21 @@ func new_loop_time(looptime : int, idTableImport):
 	else:
 		loop = looptime
 
+func exit_playlist(idTableImport):
+	if idtable != idTableImport:
+		pass
+	else:
+		anim_stop(idtable)
+		#play_playlist = false
+		playlist_active = false
+		play_playlist = false
+		deactive_color(idtable)
+		#EVENTS.playlist_finish.emit(idtable)
+		#lock =false
+		#print("exist playlist")
+
+
+### BLEND MODE
 func change_blend_mode(index, idtableImport):
 	if idtable != idtableImport:
 		pass
@@ -231,17 +248,6 @@ func blend_mode_condition(index):
 		blend_mode_normal()
 	if index == 4:
 		blend_mode_sub()
-
-func exit_playlist(idTableImport):
-	if idtable != idTableImport:
-		pass
-	else:
-		anim_stop(idtable)
-		#play_playlist = false
-		playlist_active = false
-		deactive_color(idtable)
-		#EVENTS.playlist_finish.emit(idtable)
-		#lock =false
 
 
 ## BLEND MODE ##

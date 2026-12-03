@@ -40,7 +40,6 @@ void fragment() {
 	material = mat
 	### MULTIPLY BLEND MODE ###
 
-
 func _input(event):
 	if Input.is_action_just_pressed("media_change_mode"):
 		if zoom_mode == true:
@@ -109,7 +108,6 @@ func _process(delta):
 			pass
 		else:
 			global_position = get_global_mouse_position() + drag_offset
-
 
 func bring_to_front() -> void:
 	get_parent().move_child(self, -1)
