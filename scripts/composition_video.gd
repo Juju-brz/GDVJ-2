@@ -5,7 +5,7 @@ extends Control
 #var animplay      = false
 
 @export var window : Window
-var idtable : int
+var idtable   : int
 var blendmode : int = 0
 
 # Playlist
@@ -13,7 +13,7 @@ var playing_clip_on_Playlist : int
 var playlist      = false
 var stop_playlist = false
 var numberanim : Array
-var looptime : int
+var looptime   : int
 
 signal local_signal_anim_finish
 
@@ -35,6 +35,7 @@ func add_id_array(id, tableid):
 		else:
 			numberanim.append(id)
 			numberanim = quicksort(numberanim)
+			#numberanim.sort() ## To Try
 			print("anim import array ","id", numberanim)
 
 func delete_id_array(idImport):
@@ -72,8 +73,6 @@ func playlist_on():
 				await local_signal_anim_finish 
 				if my_token != run_token:
 					return #Destroy Coroutine
-
-
 
 func animation_finish(idtableImport, idImport):
 	if idtable != idtableImport || playing_clip_on_Playlist != idImport:
@@ -133,3 +132,9 @@ func check_anim_blend_mode_loop(importtableid):
 		pass
 	else:
 		EVENTS.checkloop_blend_mode_answer.emit(idtable, looptime, blendmode )
+
+
+### FILTER ###
+
+func _on_option_button_item_selected(index: int) -> void:
+	EVENTS.send_filter.emit(idtable, index)

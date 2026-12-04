@@ -49,7 +49,8 @@ func _ready():
 	#EVENTS.send_stop_playlist.connect(deactive_color)
 	EVENTS.change_blend_mode.connect(change_blend_mode)
 	EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
-
+	EVENTS.send_filter.connect(apply_filter)
+	
 	sprite = self
 	set_process_input(true)
 
@@ -114,6 +115,9 @@ func _process(delta):
 			pass
 		else:
 			global_position = get_global_mouse_position() + drag_offset
+	
+	if mirror_filter_active == true:
+		mirror_filter_process()
 
 func bring_to_front() -> void:
 	get_parent().move_child(self, -1)
@@ -343,3 +347,35 @@ void fragment() {
 	var mat := ShaderMaterial.new()
 	mat.shader = shader
 	material = mat
+
+
+## FILTER  ##
+
+func apply_filter(idtableImport, index):
+	if idtable != idtableImport:
+		pass
+	else:
+		if index == 0:
+			pass
+		if index == 1:
+			mirror_filter()
+	
+
+var d
+var mirror_filter_active = false
+
+func mirror_filter():
+	d = sprite.duplicate()
+	add_child(d)
+	#sprite.play()
+	d.play()
+	mirror_filter_active = true
+
+func mirror_filter_process():
+	d.flip_h = true
+	#d.position.y = sprite.position.y * (1)
+	d.position.x = sprite.position.x * (1)
+
+func mirror_filter_exist():
+	d.queue_free()
+	mirror_filter_active = false
