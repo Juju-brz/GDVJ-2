@@ -50,6 +50,8 @@ func _on_tab_clicked(tab: int) -> void:
 		add_child(b)
 		b.name = "new tab"
 		#self.current_tab = b
+		current_tab = b.get_index()
+
 	else:
 		print("not control node")
 

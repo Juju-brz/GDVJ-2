@@ -2,7 +2,6 @@ extends Node2D
 
 ### VARIABLES ###
 
-
 @export var texRect             : TextureRect
 @export var BPM_Line_Edit       : LineEdit
 @export var file_dialog_texture : FileDialog
@@ -11,11 +10,9 @@ extends Node2D
 ### FUNCTIONS ###
 
 func _ready() -> void:
-	#var tex: ViewportTexture = $SubViewport.get_texture()
 	EVENTS.code_pushed.connect(_on_code_pushed)
 	file_dialog_texture.always_on_top = true
-	#shader = SHADERBUILDER.make_shader(GLOBAL.ShaderFrag)
-	#colorRect.material.shader = shader
+
 	apply_shader()
 	bpm_changed()
 

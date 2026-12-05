@@ -20,7 +20,7 @@ window = NodePath("Window")
 [node name="Window" type="Window" parent="." unique_id=1057089431]
 oversampling_override = 1.0
 title = "Compo Table"
-position = Vector2i(43, 205)
+position = Vector2i(0, 119)
 size = Vector2i(820, 287)
 transient = true
 sharp_corners = true
@@ -90,6 +90,7 @@ popup/item_4/text = "SUB"
 popup/item_4/id = 4
 
 [node name="OptionButton" type="OptionButton" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1260066311]
+visible = false
 layout_mode = 2
 selected = 0
 item_count = 3
