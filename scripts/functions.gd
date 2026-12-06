@@ -54,8 +54,3 @@ func _on_tab_clicked(tab: int) -> void:
 
 	else:
 		print("not control node")
-
-
-func _on_active_tab_rearranged(idx_to: int) -> void:
-	
-	pass # Replace with function body.

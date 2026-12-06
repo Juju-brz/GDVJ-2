@@ -17,13 +17,11 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("execute_shader"):
 		_on_execute_pressed()
 
-#signal CodePush(code)
 
 func _on_execute_pressed() -> void:
 	var user_code = self.text
 	GLOBAL.ShaderFrag = user_code
 	EVENTS.code_pushed.emit(user_code)
-	#CodePush.emit(user_code)
 	print("signal emit : code Shader")
 	var mat := texRect.material as ShaderMaterial
 	mat.set_shader_parameter("BPM", GLOBAL.BPM)

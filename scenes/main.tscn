@@ -273,7 +273,6 @@ text = "+"
 [connection signal="toggled" from="UI/Propeties_Panel/Window/VBoxContainer/CheckFunctions" to="UI" method="_on_check_function_toggled"]
 [connection signal="text_submitted" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer/BPM_Line_Edit" to="." method="_on_bpm_line_edit_text_submitted"]
 [connection signal="pressed" from="UI/Color_Palette/Window/VBoxContainer/Button" to="UI/Color_Palette" method="_on_button_pressed"]
-[connection signal="active_tab_rearranged" from="UI/Functions/Functions/HBoxContainer/TabContainer" to="UI/Functions/Functions/HBoxContainer/TabContainer" method="_on_active_tab_rearranged"]
 [connection signal="tab_clicked" from="UI/Functions/Functions/HBoxContainer/TabContainer" to="UI/Functions/Functions/HBoxContainer/TabContainer" method="_on_tab_clicked"]
 
 [editable path="UI/CodeLine"]
