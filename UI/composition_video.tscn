@@ -20,7 +20,7 @@ window = NodePath("Window")
 [node name="Window" type="Window" parent="." unique_id=1057089431]
 oversampling_override = 1.0
 title = "Compo Table"
-position = Vector2i(43, 205)
+position = Vector2i(0, 119)
 size = Vector2i(820, 287)
 transient = true
 sharp_corners = true
@@ -74,18 +74,6 @@ text = "STOP PLAYLIST"
 [node name="VSeparator2" type="VSeparator" parent="Window/VBoxContainer/HBoxContainer2" unique_id=850657317]
 layout_mode = 2
 
-[node name="OptionButton" type="OptionButton" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1260066311]
-visible = false
-layout_mode = 2
-selected = 0
-item_count = 3
-popup/item_0/text = "FILTER"
-popup/item_0/id = 0
-popup/item_1/text = "Mirror"
-popup/item_1/id = 1
-popup/item_2/text = "truc2"
-popup/item_2/id = 2
-
 [node name="BlendModeOptionBut" type="OptionButton" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1016631908]
 layout_mode = 2
 selected = 0
@@ -101,6 +89,18 @@ popup/item_3/id = 3
 popup/item_4/text = "SUB"
 popup/item_4/id = 4
 
+[node name="OptionButton" type="OptionButton" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1260066311]
+visible = false
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "FILTER"
+popup/item_0/id = 0
+popup/item_1/text = "Mirror"
+popup/item_1/id = 1
+popup/item_2/text = "truc2"
+popup/item_2/id = 2
+
 [node name="DelAllBut" type="Button" parent="Window/VBoxContainer/HBoxContainer2" unique_id=214730787]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8nfwn")
@@ -112,4 +112,5 @@ text = "DELETTE ALL"
 [connection signal="text_submitted" from="Window/VBoxContainer/HBoxContainer2/LineEdit" to="." method="_on_line_edit_text_submitted"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/StopPlayBut" to="." method="_on_stop_play_but_pressed"]
 [connection signal="item_selected" from="Window/VBoxContainer/HBoxContainer2/BlendModeOptionBut" to="." method="_on_blend_mode_option_but_item_selected"]
+[connection signal="item_selected" from="Window/VBoxContainer/HBoxContainer2/OptionButton" to="." method="_on_option_button_item_selected"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/DelAllBut" to="." method="_on_del_all_but_pressed"]

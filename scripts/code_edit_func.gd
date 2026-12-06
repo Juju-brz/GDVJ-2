@@ -26,7 +26,7 @@ func _on_file_dialog_file_selected(path: String) -> void:
 		return
 	f.store_string(code)
 	print("save in : ", path)
-
+	#self.name = "truc"
 
 func higlighting():
 	var h := CodeHighlighter.new()

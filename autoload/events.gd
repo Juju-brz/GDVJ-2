@@ -39,3 +39,6 @@ signal playlist_run(idTable : int)
 signal active_change_color(id :int)
 signal deactive_change_color(id : int)
 signal send_stop_playlist(idtable : int)
+
+# Filter #
+signal send_filter(idtable : int, index : int)

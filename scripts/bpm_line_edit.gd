@@ -1,6 +1,5 @@
 extends LineEdit
 
-## BUG BPM ##
 var _regex := RegEx.new()
 
 func _ready() -> void:

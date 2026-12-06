@@ -120,7 +120,6 @@ func deactive_button(ImportTableId):
 	else:
 		butplay.disabled = true
 		butlock.disabled = true
-		
 
 
 func active_button(ImportTableId):
@@ -136,7 +135,7 @@ func reset_button_variables(idImport):
 	else:
 		play = true
 		lock = false
-		
+
 func playlist_finish(ImportTableId):
 	if ImportTableId != idtable:
 		pass
