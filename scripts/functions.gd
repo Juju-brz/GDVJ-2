@@ -49,7 +49,6 @@ func _on_tab_clicked(tab: int) -> void:
 		var b = FunctionTab.instantiate()
 		add_child(b)
 		b.name = "new tab"
-		#self.current_tab = b
 		current_tab = b.get_index()
 
 	else:

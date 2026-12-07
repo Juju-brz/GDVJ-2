@@ -3,7 +3,6 @@ extends Control
 @export var color_palette : Window
 @export var code_line : Window
 @export var function : Window
-#@export var test : VBoxContainer
 @export var propertie_panel : Window
 
 var selected_media = false

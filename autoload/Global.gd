@@ -1,7 +1,9 @@
 extends Node
 
 
-var ShaderFrag : String = """shader_type canvas_item;
+var ShaderFrag : String = \
+"""
+shader_type canvas_item;
 
 
 uniform float BPM = 120; // Default Value

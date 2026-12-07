@@ -22,7 +22,7 @@ var turn = 1
 var play_playlist = false
 var playlist_active = false
 
-### FUNCTIONS ###
+#### FUNCTIONS ####
 
 func _init():
 	EVENTS.add_id_media.connect(assign_id)
@@ -46,7 +46,6 @@ func _ready():
 	EVENTS.anim_play.connect(play_anim_in_playlist)
 	EVENTS.loop_time.connect(new_loop_time)
 	EVENTS.exit_playlist.connect(exit_playlist)
-	#EVENTS.send_stop_playlist.connect(deactive_color)
 	EVENTS.change_blend_mode.connect(change_blend_mode)
 	EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
 	EVENTS.send_filter.connect(apply_filter)
@@ -76,38 +75,41 @@ func _input(event):
 		if Input.is_action_just_pressed("media_lock"):
 			if lock == true:
 				lock = false
-				print(lock)
 			else:
 				lock = true
-				print(lock)
 		
 		if lock == true:
 			pass
 		else:
-			if Input.is_action_pressed("media_zoom_in"):
-				scale += Vector2(0.05, 0.05)  
-			elif Input.is_action_pressed("media_zoom_out"):
-				scale -= Vector2(0.05, 0.05)
-				scale = scale.clamp(Vector2(0.1, 0.1), Vector2(10, 10)) 
-		
-			if zoom_mode == false:
-				if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_UP:
-					rotation += 0.05
-				elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-					rotation -= 0.05
-			if zoom_mode == true:
-				if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_UP:
-					scale += Vector2(0.05, 0.05)  
-				elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-					scale -= Vector2(0.05, 0.05)
-					scale = scale.clamp(Vector2(0.1, 0.1), Vector2(10, 10))  #Limit Size
-			if Input.is_action_just_pressed("media_front"):
-				bring_to_front()
-			if Input.is_action_just_pressed("media_back"):
-				send_to_back()
-			
-			if Input.is_action_just_pressed("media_delete"):
-				delete_image(id)
+			input_unlock(event)
+
+
+func input_unlock(event):
+	if Input.is_action_pressed("media_zoom_in"):
+		scale += Vector2(0.05, 0.05)  
+	elif Input.is_action_pressed("media_zoom_out"):
+		scale -= Vector2(0.05, 0.05)
+		scale = scale.clamp(Vector2(0.1, 0.1), Vector2(10, 10)) 
+
+	if zoom_mode == false:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			rotation += 0.05
+		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			rotation -= 0.05
+	if zoom_mode == true:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			scale += Vector2(0.05, 0.05)  
+		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			scale -= Vector2(0.05, 0.05)
+			scale = scale.clamp(Vector2(0.1, 0.1), Vector2(10, 10))  #Limit Size
+	if Input.is_action_just_pressed("media_front"):
+		bring_to_front()
+	if Input.is_action_just_pressed("media_back"):
+		send_to_back()
+	
+	if Input.is_action_just_pressed("media_delete"):
+		delete_image(id)
+
 
 func _process(delta):
 	if is_dragging:
@@ -218,16 +220,12 @@ func exit_playlist(idTableImport):
 		pass
 	else:
 		anim_stop(idtable)
-		#play_playlist = false
 		playlist_active = false
 		play_playlist = false
 		deactive_color(idtable)
-		#EVENTS.playlist_finish.emit(idtable)
-		#lock =false
-		#print("exist playlist")
 
 
-### BLEND MODE
+### BLEND MODE ###
 func change_blend_mode(index, idtableImport):
 	if idtable != idtableImport:
 		pass
@@ -359,7 +357,7 @@ func apply_filter(idtableImport, index):
 			pass
 		if index == 1:
 			mirror_filter()
-	
+
 
 var d
 var mirror_filter_active = false
@@ -368,6 +366,8 @@ func mirror_filter():
 	d = sprite.duplicate()
 	add_child(d)
 	#sprite.play()
+	d.position = Vector2(640, 360)
+	#d.position = sprite.position
 	d.play()
 	mirror_filter_active = true
 

@@ -97,12 +97,13 @@ func on_dir_selected(dir : String):
 	var new_instance = AnimScene.instantiate()
 	add_child(new_instance)
 	new_instance.sprite_frames = frames
-	new_instance.position = Vector2(640, 360)
+	
+	new_instance.position = Vector2(640, 360)  ### BUG HERE with mirror filter
+	print("new animation position ", new_instance.position)
 	
 	# to change #
 	new_instance.play("default")
 	new_instance.hide()
-	
 	## FOR COMPOSITION ##
 	if boutonComp == true:
 		EVENTS.delete_media.emit(buttonid)
