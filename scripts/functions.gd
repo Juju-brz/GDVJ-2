@@ -30,7 +30,6 @@ func search_functions():
 			continue
 		else:
 			b.text = content_to_string
-
 	print("funcdir", funcdir)
 
 func create_tab(): ## TEST ##

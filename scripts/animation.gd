@@ -83,7 +83,6 @@ func _input(event):
 		else:
 			input_unlock(event)
 
-
 func input_unlock(event):
 	if Input.is_action_pressed("media_zoom_in"):
 		scale += Vector2(0.05, 0.05)  
@@ -109,7 +108,6 @@ func input_unlock(event):
 	
 	if Input.is_action_just_pressed("media_delete"):
 		delete_image(id)
-
 
 func _process(delta):
 	if is_dragging:
@@ -357,7 +355,6 @@ func apply_filter(idtableImport, index):
 			pass
 		if index == 1:
 			mirror_filter()
-
 
 var d
 var mirror_filter_active = false

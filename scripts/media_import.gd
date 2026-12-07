@@ -5,7 +5,7 @@ extends Node2D
 
 ## IMPORT MEDIA ##
 var instances: Array = []  #All media imported
-const TARGET_SIZE := 200.0 
+#const TARGET_SIZE := 200.0 
 
 @export var file_dialog_image : FileDialog
 @export var file_dialog_video : FileDialog
@@ -47,7 +47,7 @@ func on_file_selected(path: String) -> void:
 	
 		var img_size = image.get_size()
 		var max_dimension = max(img_size.x , img_size.y)
-		var scale_factor = TARGET_SIZE / max_dimension
+		var scale_factor = 200.0 / max_dimension
 		new_instance.scale = Vector2(scale_factor, scale_factor)
 	else:
 		new_instance.queue_free()
@@ -57,9 +57,7 @@ func on_file_selected(path: String) -> void:
 		var screen_size = get_viewport_rect().size
 		new_instance.position = screen_size * 0.5
 	
-	#ResourceLoader.load_threaded_request(new_instance)
 	instances.append(new_instance)
-	#new_instance.next_id +=1
 	print("id ", new_instance.next_id)
 
 func on_dir_selected(dir : String): 

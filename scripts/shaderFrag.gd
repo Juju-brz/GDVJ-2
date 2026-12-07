@@ -19,7 +19,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_execute_pressed() -> void:
-	var user_code = self.text
+	var user_code = code.text
 	GLOBAL.ShaderFrag = user_code
 	EVENTS.code_pushed.emit(user_code)
 	print("signal emit : code Shader")
