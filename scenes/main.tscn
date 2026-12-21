@@ -184,14 +184,14 @@ text = "LOCK"
 [node name="HSeparator3" type="HSeparator" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1373303553]
 layout_mode = 2
 
+[node name="LabelFlash" type="Label" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1094408102]
+layout_mode = 2
+text = "Flash"
+horizontal_alignment = 1
+
 [node name="ButtonFlash" type="Button" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=312702341]
 custom_minimum_size = Vector2(2.945, 42.745)
 layout_mode = 2
-
-[node name="Label3" type="Label" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1094408102]
-layout_mode = 2
-text = "Flashlight"
-horizontal_alignment = 1
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1714029613]
 layout_mode = 2

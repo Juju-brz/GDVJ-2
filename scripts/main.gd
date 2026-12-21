@@ -48,7 +48,7 @@ func apply_shader():
 
 
 
-### FLASHLIGHT ###
+### FLASH ###
 
 func _on_button_pressed() -> void:
 	color_rect.visible = true
