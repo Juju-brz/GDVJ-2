@@ -10,11 +10,14 @@
 [ext_resource type="Script" uid="uid://b3xbx6c3gelh0" path="res://scripts/bpm_line_edit.gd" id="7_tipki"]
 [ext_resource type="Script" uid="uid://rl8itots4uke" path="res://scripts/functions.gd" id="9_85g3d"]
 
-[node name="Main" type="Node2D" unique_id=642545413 node_paths=PackedStringArray("texRect", "BPM_Line_Edit", "file_dialog_texture")]
+[node name="Main" type="Node2D" unique_id=642545413 node_paths=PackedStringArray("texRect", "BPM_Line_Edit", "file_dialog_texture", "color_rect", "color_rect_previz", "timer")]
 script = ExtResource("1_jyhfs")
 texRect = NodePath("CanvasLayer/TextureRect")
 BPM_Line_Edit = NodePath("UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer/BPM_Line_Edit")
 file_dialog_texture = NodePath("FileDialog_texture")
+color_rect = NodePath("CanvasLayer/ColorRect")
+color_rect_previz = NodePath("UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/FLASH_PREVIEW")
+timer = NodePath("Timer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=728399109]
 
@@ -31,6 +34,14 @@ expand_mode = 1
 script = ExtResource("4_o6xl0")
 file_dialog_image = NodePath("../../FileDialog_image")
 file_dialog_video = NodePath("../../FileDialog_video")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=609690832]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="FileDialog_texture" type="FileDialog" parent="." unique_id=520300303]
 title = "Open a File"
@@ -173,6 +184,79 @@ text = "LOCK"
 [node name="HSeparator3" type="HSeparator" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1373303553]
 layout_mode = 2
 
+[node name="ButtonFlash" type="Button" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=312702341]
+custom_minimum_size = Vector2(2.945, 42.745)
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1094408102]
+layout_mode = 2
+text = "Flashlight"
+horizontal_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1714029613]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3" unique_id=453153182]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RSliderCon" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer" unique_id=1051132565]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RED" type="ColorRect" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/RSliderCon" unique_id=79218590]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+color = Color(1, 0, 0, 1)
+
+[node name="RSlider" type="HSlider" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/RSliderCon" unique_id=400273276]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 255.0
+step = 255.0
+value = 255.0
+
+[node name="GSliderCon" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer" unique_id=1198197740]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GREEN" type="ColorRect" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/GSliderCon" unique_id=1396196762]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+color = Color(0, 1, 0, 1)
+
+[node name="GSlider" type="HSlider" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/GSliderCon" unique_id=1670684539]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 255.0
+step = 255.0
+value = 255.0
+
+[node name="BSliderCon" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer" unique_id=1197836302]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BLUE" type="ColorRect" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/BSliderCon" unique_id=1990723091]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+color = Color(0, 0, 1, 1)
+
+[node name="BSlider" type="HSlider" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/BSliderCon" unique_id=772053687]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 255.0
+step = 255.0
+value = 255.0
+
+[node name="FLASH_PREVIEW" type="ColorRect" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3" unique_id=1393756735]
+custom_minimum_size = Vector2(56.095, 58.81)
+layout_mode = 2
+size_flags_vertical = 0
+
 [node name="Color_Palette" type="Control" parent="UI" unique_id=726714338 node_paths=PackedStringArray("color_picker")]
 layout_mode = 1
 anchors_preset = 15
@@ -263,6 +347,9 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "+"
 
+[node name="Timer" type="Timer" parent="." unique_id=432742237]
+wait_time = 0.1
+
 [connection signal="file_selected" from="FileDialog_texture" to="." method="_on_file_dialog_texture_file_selected"]
 [connection signal="pressed" from="UI/Propeties_Panel/Window/VBoxContainer/ImportTexBut" to="." method="_on_import_tex_but_pressed"]
 [connection signal="pressed" from="UI/Propeties_Panel/Window/VBoxContainer/ButtonImage" to="CanvasLayer/mediaImport" method="_on_button_image_pressed"]
@@ -272,7 +359,12 @@ text = "+"
 [connection signal="toggled" from="UI/Propeties_Panel/Window/VBoxContainer/CheckColorPalette" to="UI" method="_on_check_color_palette_toggled"]
 [connection signal="toggled" from="UI/Propeties_Panel/Window/VBoxContainer/CheckFunctions" to="UI" method="_on_check_function_toggled"]
 [connection signal="text_submitted" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer/BPM_Line_Edit" to="." method="_on_bpm_line_edit_text_submitted"]
+[connection signal="pressed" from="UI/Propeties_Panel/Window/VBoxContainer/ButtonFlash" to="." method="_on_button_pressed"]
+[connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/RSliderCon/RSlider" to="." method="_on_r_slider_value_changed"]
+[connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/GSliderCon/GSlider" to="." method="_on_g_slider_value_changed"]
+[connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/BSliderCon/BSlider" to="." method="_on_b_slider_value_changed"]
 [connection signal="pressed" from="UI/Color_Palette/Window/VBoxContainer/Button" to="UI/Color_Palette" method="_on_button_pressed"]
 [connection signal="tab_clicked" from="UI/Functions/Functions/HBoxContainer/TabContainer" to="UI/Functions/Functions/HBoxContainer/TabContainer" method="_on_tab_clicked"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 
 [editable path="UI/CodeLine"]

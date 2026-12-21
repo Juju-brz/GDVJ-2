@@ -5,14 +5,15 @@ extends Node2D
 @export var texRect             : TextureRect
 @export var BPM_Line_Edit       : LineEdit
 @export var file_dialog_texture : FileDialog
+@export var color_rect          : ColorRect
+@export var color_rect_previz   : ColorRect
 
-
+@export var timer               : Timer
 ### FUNCTIONS ###
 
 func _ready() -> void:
 	EVENTS.code_pushed.connect(_on_code_pushed)
 	file_dialog_texture.always_on_top = true
-
 	apply_shader()
 	bpm_changed()
 
@@ -43,3 +44,28 @@ func apply_shader():
 	var mat := ShaderMaterial.new()
 	mat.shader = shader               
 	texRect.material = mat          
+
+
+
+
+### FLASHLIGHT ###
+
+func _on_button_pressed() -> void:
+	color_rect.visible = true
+	timer.start()
+
+func _on_timer_timeout() -> void:
+	color_rect.visible = false
+
+
+func _on_r_slider_value_changed(value: float) -> void:
+	color_rect.color.r = value
+	color_rect_previz.color.r = value
+
+func _on_g_slider_value_changed(value: float) -> void:
+	color_rect.color.g = value
+	color_rect_previz.color.g = value
+
+func _on_b_slider_value_changed(value: float) -> void:
+	color_rect.color.b = value
+	color_rect_previz.color.b = value
