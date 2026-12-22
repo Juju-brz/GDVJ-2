@@ -46,8 +46,6 @@ func apply_shader():
 	texRect.material = mat          
 
 
-
-
 ### FLASH ###
 
 func _on_button_pressed() -> void:

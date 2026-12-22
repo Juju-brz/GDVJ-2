@@ -7,6 +7,7 @@ extends Control
 @export var window : Window
 var idtable   : int
 var blendmode : int = 0
+@export var butclip : Button
 
 # Playlist
 var playing_clip_on_Playlist : int
@@ -107,6 +108,7 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 
 func _on_clip_play_but_pressed() -> void: ## WHEN CLICK TWICE OR MORE BUG
 	stop_playlist = false
+	butclip.text = "STOP PLAYLIST"
 	#print("playlist but pressed")
 	playlist_on()
 

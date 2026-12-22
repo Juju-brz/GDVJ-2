@@ -184,18 +184,22 @@ text = "LOCK"
 [node name="HSeparator3" type="HSeparator" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1373303553]
 layout_mode = 2
 
-[node name="LabelFlash" type="Label" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1094408102]
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=354654710]
 layout_mode = 2
+
+[node name="LabelFlash" type="Label" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer2" unique_id=1094408102]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Flash"
 horizontal_alignment = 1
 
-[node name="ButtonFlash" type="Button" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=312702341]
+[node name="ButtonFlash" type="Button" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer2" unique_id=312702341]
 custom_minimum_size = Vector2(2.945, 42.745)
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1714029613]
 layout_mode = 2
-size_flags_vertical = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3" unique_id=453153182]
 layout_mode = 2
@@ -256,6 +260,9 @@ value = 255.0
 custom_minimum_size = Vector2(56.095, 58.81)
 layout_mode = 2
 size_flags_vertical = 0
+
+[node name="HSeparator4" type="HSeparator" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1140251474]
+layout_mode = 2
 
 [node name="Color_Palette" type="Control" parent="UI" unique_id=726714338 node_paths=PackedStringArray("color_picker")]
 layout_mode = 1
@@ -318,7 +325,7 @@ grow_vertical = 2
 [node name="Functions" type="Window" parent="UI/Functions" unique_id=1261847861]
 oversampling_override = 1.0
 title = "Functions"
-position = Vector2i(766, 36)
+position = Vector2i(666, 36)
 size = Vector2i(446, 610)
 visible = false
 transient = true
@@ -359,7 +366,7 @@ wait_time = 0.1
 [connection signal="toggled" from="UI/Propeties_Panel/Window/VBoxContainer/CheckColorPalette" to="UI" method="_on_check_color_palette_toggled"]
 [connection signal="toggled" from="UI/Propeties_Panel/Window/VBoxContainer/CheckFunctions" to="UI" method="_on_check_function_toggled"]
 [connection signal="text_submitted" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer/BPM_Line_Edit" to="." method="_on_bpm_line_edit_text_submitted"]
-[connection signal="pressed" from="UI/Propeties_Panel/Window/VBoxContainer/ButtonFlash" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer2/ButtonFlash" to="." method="_on_button_pressed"]
 [connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/RSliderCon/RSlider" to="." method="_on_r_slider_value_changed"]
 [connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/GSliderCon/GSlider" to="." method="_on_g_slider_value_changed"]
 [connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/BSliderCon/BSlider" to="." method="_on_b_slider_value_changed"]

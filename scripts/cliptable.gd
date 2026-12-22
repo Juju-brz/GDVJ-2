@@ -16,7 +16,6 @@ func _ready() -> void:
 func _on_add_clip_but_pressed() -> void:
 	create_buttonComp()
 
-
 func create_buttonComp():
 	var b = ButtonComp.instantiate()
 	b.idtable = idtable

@@ -7,7 +7,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nfwn"]
 bg_color = Color(0.43385607, 0.09019364, 0.112340935, 1)
 
-[node name="CompositionVideo" type="Control" unique_id=758574285 node_paths=PackedStringArray("window")]
+[node name="CompositionVideo" type="Control" unique_id=758574285 node_paths=PackedStringArray("window", "butclip")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8nfwn")
 window = NodePath("Window")
+butclip = NodePath("Window/VBoxContainer/HBoxContainer2/ClipPlayBut")
 
 [node name="Window" type="Window" parent="." unique_id=1057089431]
 oversampling_override = 1.0
