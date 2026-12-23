@@ -54,7 +54,9 @@ func _on_button_pressed() -> void:
 
 func _on_timer_timeout() -> void:
 	color_rect.visible = false
+	timeout_timeout.emit()
 
+signal timeout_timeout
 
 func _on_r_slider_value_changed(value: float) -> void:
 	color_rect.color.r = value
@@ -67,3 +69,20 @@ func _on_g_slider_value_changed(value: float) -> void:
 func _on_b_slider_value_changed(value: float) -> void:
 	color_rect.color.b = value
 	color_rect_previz.color.b = value
+
+signal launch_flash
+var flash = false
+
+func _on_check_button_toggled(toggled_on: bool) -> void:
+	if flash == false:
+		flash = true
+	else :
+		flash = false
+	
+	while flash == true:
+		color_rect.visible = true
+		timer.start()
+		print("proute")
+		await timeout_timeout
+		timer.start()
+		await timeout_timeout

@@ -198,6 +198,13 @@ custom_minimum_size = Vector2(2.945, 42.745)
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="CheckButton" type="CheckButton" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer2" unique_id=908014153]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer2" unique_id=1840707326]
+layout_mode = 2
+text = "Autofire"
+
 [node name="HBoxContainer3" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1714029613]
 layout_mode = 2
 
@@ -260,6 +267,11 @@ value = 255.0
 custom_minimum_size = Vector2(56.095, 58.81)
 layout_mode = 2
 size_flags_vertical = 0
+
+[node name="HSlider" type="HSlider" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1562507320]
+visible = false
+layout_mode = 2
+max_value = 1.0
 
 [node name="HSeparator4" type="HSeparator" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1140251474]
 layout_mode = 2
@@ -367,6 +379,7 @@ wait_time = 0.1
 [connection signal="toggled" from="UI/Propeties_Panel/Window/VBoxContainer/CheckFunctions" to="UI" method="_on_check_function_toggled"]
 [connection signal="text_submitted" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer/BPM_Line_Edit" to="." method="_on_bpm_line_edit_text_submitted"]
 [connection signal="pressed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer2/ButtonFlash" to="." method="_on_button_pressed"]
+[connection signal="toggled" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer2/CheckButton" to="." method="_on_check_button_toggled"]
 [connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/RSliderCon/RSlider" to="." method="_on_r_slider_value_changed"]
 [connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/GSliderCon/GSlider" to="." method="_on_g_slider_value_changed"]
 [connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/BSliderCon/BSlider" to="." method="_on_b_slider_value_changed"]
