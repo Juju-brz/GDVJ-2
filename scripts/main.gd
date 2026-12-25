@@ -8,8 +8,10 @@ extends Node2D
 @export var color_rect          : ColorRect
 @export var color_rect_previz   : ColorRect
 
+#flash
 @export var timer               : Timer
-
+@export var timer_slider        : HSlider
+@export var timer_line_edit     : LineEdit
 var flash = false
 
 ### FUNCTIONS ###
@@ -19,6 +21,8 @@ func _ready() -> void:
 	file_dialog_texture.always_on_top = true
 	apply_shader()
 	bpm_changed()
+	timer_slider.value = timer.wait_time
+	timer_line_edit.text = str(timer_slider.value)
 
 func _on_code_pushed(code: String) -> void:
 	texRect.material.shader.code = code
@@ -83,7 +87,15 @@ func _on_check_button_toggled(toggled_on: bool) -> void:
 	while flash == true:
 		color_rect.visible = true
 		timer.start()
-		print("proute")
 		await timeout_timeout
 		timer.start()
 		await timeout_timeout
+
+
+func _on_timer_slider_value_changed(value: float) -> void:
+	timer_line_edit.text = str(value)
+	timer.wait_time = value
+
+
+func _on_timer_line_text_changed(new_text: String) -> void:
+	pass # Replace with function body.

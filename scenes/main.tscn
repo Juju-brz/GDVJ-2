@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://b3xbx6c3gelh0" path="res://scripts/bpm_line_edit.gd" id="7_tipki"]
 [ext_resource type="Script" uid="uid://rl8itots4uke" path="res://scripts/functions.gd" id="9_85g3d"]
 
-[node name="Main" type="Node2D" unique_id=642545413 node_paths=PackedStringArray("texRect", "BPM_Line_Edit", "file_dialog_texture", "color_rect", "color_rect_previz", "timer")]
+[node name="Main" type="Node2D" unique_id=642545413 node_paths=PackedStringArray("texRect", "BPM_Line_Edit", "file_dialog_texture", "color_rect", "color_rect_previz", "timer", "timer_slider", "timer_line_edit")]
 script = ExtResource("1_jyhfs")
 texRect = NodePath("CanvasLayer/TextureRect")
 BPM_Line_Edit = NodePath("UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer/BPM_Line_Edit")
@@ -18,6 +18,8 @@ file_dialog_texture = NodePath("FileDialog_texture")
 color_rect = NodePath("CanvasLayer/ColorRect")
 color_rect_previz = NodePath("UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/FLASH_PREVIEW")
 timer = NodePath("Timer")
+timer_slider = NodePath("UI/Propeties_Panel/Window/VBoxContainer/FlashOptionCon/TimerSlider")
+timer_line_edit = NodePath("UI/Propeties_Panel/Window/VBoxContainer/FlashOptionCon/TimerLine")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=728399109]
 
@@ -268,18 +270,22 @@ custom_minimum_size = Vector2(56.095, 58.81)
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=850229370]
+[node name="FlashOptionCon" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=850229370]
 layout_mode = 2
 
-[node name="HSlider" type="HSlider" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer4" unique_id=1562507320]
+[node name="TimerSlider" type="HSlider" parent="UI/Propeties_Panel/Window/VBoxContainer/FlashOptionCon" unique_id=1562507320]
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
 step = 0.05
 
-[node name="LineEdit" type="LineEdit" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer4" unique_id=1401739356]
+[node name="TimerLine" type="LineEdit" parent="UI/Propeties_Panel/Window/VBoxContainer/FlashOptionCon" unique_id=1401739356]
 layout_mode = 2
 script = ExtResource("7_tipki")
+
+[node name="Label" type="Label" parent="UI/Propeties_Panel/Window/VBoxContainer/FlashOptionCon" unique_id=323986043]
+layout_mode = 2
+text = "TimeFlash"
 
 [node name="HSeparator4" type="HSeparator" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=1140251474]
 layout_mode = 2
@@ -391,6 +397,8 @@ wait_time = 0.1
 [connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/RSliderCon/RSlider" to="." method="_on_r_slider_value_changed"]
 [connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/GSliderCon/GSlider" to="." method="_on_g_slider_value_changed"]
 [connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/BSliderCon/BSlider" to="." method="_on_b_slider_value_changed"]
+[connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/FlashOptionCon/TimerSlider" to="." method="_on_timer_slider_value_changed"]
+[connection signal="text_changed" from="UI/Propeties_Panel/Window/VBoxContainer/FlashOptionCon/TimerLine" to="." method="_on_timer_line_text_changed"]
 [connection signal="pressed" from="UI/Color_Palette/Window/VBoxContainer/Button" to="UI/Color_Palette" method="_on_button_pressed"]
 [connection signal="tab_clicked" from="UI/Functions/Functions/HBoxContainer/TabContainer" to="UI/Functions/Functions/HBoxContainer/TabContainer" method="_on_tab_clicked"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
