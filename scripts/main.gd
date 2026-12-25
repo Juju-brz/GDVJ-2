@@ -9,6 +9,9 @@ extends Node2D
 @export var color_rect_previz   : ColorRect
 
 @export var timer               : Timer
+
+var flash = false
+
 ### FUNCTIONS ###
 
 func _ready() -> void:
@@ -70,8 +73,6 @@ func _on_b_slider_value_changed(value: float) -> void:
 	color_rect.color.b = value
 	color_rect_previz.color.b = value
 
-signal launch_flash
-var flash = false
 
 func _on_check_button_toggled(toggled_on: bool) -> void:
 	if flash == false:
