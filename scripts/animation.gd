@@ -270,6 +270,7 @@ void fragment() {
 	var mat := ShaderMaterial.new()
 	mat.shader = shader
 	material = mat
+	#SHADERBUILDER.libs_text = SHADERBUILDER.load_libs()
 
 func blend_mode_overlay():
 	var shader := Shader.new()
@@ -376,3 +377,19 @@ func mirror_filter_process():
 func mirror_filter_exist():
 	d.queue_free()
 	mirror_filter_active = false
+
+
+func filter_repeat():
+	var shader := Shader.new()
+	shader.code = \
+"""
+shader_type canvas_item;
+
+//uniform float progress : hint_range(0, 1);
+uniform float block_size = 1;
+
+void fragment() {
+	vec4 color = texture(TEXTURE, fract(UV * 2.0));
+	COLOR = color ;
+}
+"""

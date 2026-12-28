@@ -8,6 +8,7 @@ extends Control
 var idtable   : int
 var blendmode : int = 0
 @export var butclip : Button
+@export var menubut : MenuButton
 
 # Playlist
 var playing_clip_on_Playlist : int
@@ -25,6 +26,9 @@ func _ready() -> void:
 	EVENTS.delete_media.connect(delete_id_array)
 	EVENTS.anim_finish.connect(animation_finish)
 	EVENTS.check_loop_blend_mode.connect(check_anim_blend_mode_loop)
+
+#func _process(delta: float) -> void:
+	#if menubut.
 
 func add_id_array(id, tableid):
 	if idtable != tableid:
