@@ -323,6 +323,7 @@ void fragment() {
 func blend_mode_normal():
 	var mat := ShaderMaterial.new()
 	material = mat
+	#filter_edge_detection()
 
 func blend_mode_sub():
 	var shader := Shader.new()
@@ -393,3 +394,32 @@ void fragment() {
 	COLOR = color ;
 }
 """
+
+func filter_edge_detection():
+	var shader := Shader.new()
+	shader.code = """
+shader_type canvas_item;
+
+//uniform float progress : hint_range(0, 1);
+uniform float block_size = 1;
+
+vec2 repeat(vec2 uv, float spacing) {
+	return mod(uv, spacing) - 0.5 * spacing;
+}
+vec2 repeat2(vec2 uv, float spacing) {
+	return fract(uv * spacing);
+}
+
+float random(vec2 uv) {
+	return fract(sin(dot(uv, vec2(12.9898, 78.233))) * 438.5453);
+}
+
+void fragment() {
+	float progress = sin(TIME) + 0.5;
+	vec4 color = texture(TEXTURE, UV);
+	COLOR = tan(color * 1.6);
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat
