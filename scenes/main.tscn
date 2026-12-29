@@ -285,7 +285,7 @@ color_picker = NodePath("Window/VBoxContainer/ColorPicker")
 [node name="Window" type="Window" parent="UI/Color_Palette" unique_id=2129214435]
 oversampling_override = 1.0
 title = "Color Palette"
-position = Vector2i(658, 36)
+position = Vector2i(743, 36)
 size = Vector2i(313, 611)
 visible = false
 transient = true

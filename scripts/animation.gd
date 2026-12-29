@@ -48,7 +48,8 @@ func _ready():
 	EVENTS.exit_playlist.connect(exit_playlist)
 	EVENTS.change_blend_mode.connect(change_blend_mode)
 	EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
-	EVENTS.send_filter.connect(apply_filter)
+	#EVENTS.send_filter.connect(apply_filter)
+	EVENTS.active_filter.connect(apply_filter)
 	
 	sprite = self
 	set_process_input(true)
@@ -263,14 +264,18 @@ vec3 bm_multiply(vec4 blend) {
 }
 
 void fragment() {
+	//vec4 color = texture(TEXTURE, UV);
 	vec4 c = texture(TEXTURE, UV);
 	COLOR = vec4(bm_multiply(c), 1.0);
+	//COLOR += tan(c * 1.618);
 }
 """
 	var mat := ShaderMaterial.new()
 	mat.shader = shader
 	material = mat
 	#SHADERBUILDER.libs_text = SHADERBUILDER.load_libs()
+	#filter_edge_detection()
+	#filter_repeat()
 
 func blend_mode_overlay():
 	var shader := Shader.new()
@@ -324,6 +329,9 @@ func blend_mode_normal():
 	var mat := ShaderMaterial.new()
 	material = mat
 	#filter_edge_detection()
+	#filter_repeat()
+	#filter_edge_detection() 
+	#SHADERBUILDER.libs_text = SHADERBUILDER.load_libs()
 
 func blend_mode_sub():
 	var shader := Shader.new()
@@ -350,13 +358,14 @@ void fragment() {
 ## FILTER  ##
 
 func apply_filter(idtableImport, index):
-	if idtable != idtableImport:
-		pass
-	else:
+	#if idtable != idtableImport:
+		#pass
+	#else:
 		if index == 0:
-			pass
+			filter_repeat()
+			print("filter_repeat")
 		if index == 1:
-			mirror_filter()
+			filter_edge_detection()
 
 var d
 var mirror_filter_active = false
@@ -386,38 +395,23 @@ func filter_repeat():
 """
 shader_type canvas_item;
 
-//uniform float progress : hint_range(0, 1);
-uniform float block_size = 1;
-
 void fragment() {
 	vec4 color = texture(TEXTURE, fract(UV * 2.0));
 	COLOR = color ;
 }
 """
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat
 
 func filter_edge_detection():
 	var shader := Shader.new()
 	shader.code = """
 shader_type canvas_item;
 
-//uniform float progress : hint_range(0, 1);
-uniform float block_size = 1;
-
-vec2 repeat(vec2 uv, float spacing) {
-	return mod(uv, spacing) - 0.5 * spacing;
-}
-vec2 repeat2(vec2 uv, float spacing) {
-	return fract(uv * spacing);
-}
-
-float random(vec2 uv) {
-	return fract(sin(dot(uv, vec2(12.9898, 78.233))) * 438.5453);
-}
-
 void fragment() {
-	float progress = sin(TIME) + 0.5;
 	vec4 color = texture(TEXTURE, UV);
-	COLOR = tan(color * 1.6);
+	COLOR = tan(color * 1.618);  // / sin(UV.x + TIME) ); //* 50.0;
 }
 """
 	var mat := ShaderMaterial.new()

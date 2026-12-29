@@ -41,4 +41,6 @@ signal deactive_change_color(id : int)
 signal send_stop_playlist(idtable : int)
 
 # Filter #
-signal send_filter(idtable : int, index : int)
+#signal send_filter(idtable : int, index : int)
+signal active_filter(idtable : int, index : int)
+signal filter_repeat(idtable : int, index : int)

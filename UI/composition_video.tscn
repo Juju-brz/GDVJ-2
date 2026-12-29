@@ -96,22 +96,26 @@ popup/item_4/id = 4
 visible = false
 layout_mode = 2
 
-[node name="MenuButton" type="MenuButton" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1525158720]
+[node name="MenuButton" type="MenuButton" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1525158720 node_paths=PackedStringArray("compoVideo")]
 layout_mode = 2
 text = "FILTER"
 item_count = 3
-popup/item_0/text = "turc"
+popup/item_0/text = "repeat"
 popup/item_0/checkable = 2
-popup/item_0/id = 1
-popup/item_1/text = "truc2"
+popup/item_0/id = 0
+popup/item_1/text = "edge detection"
 popup/item_1/checkable = 2
 popup/item_1/id = 1
 popup/item_2/text = "truc3"
 popup/item_2/checkable = 2
 popup/item_2/id = 2
 script = ExtResource("4_at1ir")
+compoVideo = NodePath("../../../..")
 
-[node name="OptionButton" type="OptionButton" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1260066311]
+[node name="CheckButton" type="CheckButton" parent="Window/VBoxContainer/HBoxContainer2" unique_id=121149171]
+layout_mode = 2
+
+[node name="FilterBut" type="OptionButton" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1260066311]
 visible = false
 layout_mode = 2
 selected = 0
@@ -134,5 +138,5 @@ text = "DELETTE ALL"
 [connection signal="text_submitted" from="Window/VBoxContainer/HBoxContainer2/LineEdit" to="." method="_on_line_edit_text_submitted"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/StopPlayBut" to="." method="_on_stop_play_but_pressed"]
 [connection signal="item_selected" from="Window/VBoxContainer/HBoxContainer2/BlendModeOptionBut" to="." method="_on_blend_mode_option_but_item_selected"]
-[connection signal="item_selected" from="Window/VBoxContainer/HBoxContainer2/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="item_selected" from="Window/VBoxContainer/HBoxContainer2/FilterBut" to="." method="_on_option_button_item_selected"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/DelAllBut" to="." method="_on_del_all_but_pressed"]

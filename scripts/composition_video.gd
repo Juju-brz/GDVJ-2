@@ -16,7 +16,7 @@ var playlist      = false
 var stop_playlist = false
 var numberanim : Array
 var looptime   : int
-
+var popup 
 signal local_signal_anim_finish
 
 ### FUNCTIONS ###
@@ -26,9 +26,8 @@ func _ready() -> void:
 	EVENTS.delete_media.connect(delete_id_array)
 	EVENTS.anim_finish.connect(animation_finish)
 	EVENTS.check_loop_blend_mode.connect(check_anim_blend_mode_loop)
+	
 
-#func _process(delta: float) -> void:
-	#if menubut.
 
 func add_id_array(id, tableid):
 	if idtable != tableid:
@@ -112,7 +111,7 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 
 func _on_clip_play_but_pressed() -> void: ## WHEN CLICK TWICE OR MORE BUG
 	stop_playlist = false
-	butclip.text = "STOP PLAYLIST"
+	#butclip.text = "STOP PLAYLIST"
 	#print("playlist but pressed")
 	playlist_on()
 
@@ -144,3 +143,4 @@ func check_anim_blend_mode_loop(importtableid):
 
 func _on_option_button_item_selected(index: int) -> void:
 	EVENTS.send_filter.emit(idtable, index)
+	

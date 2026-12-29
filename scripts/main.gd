@@ -54,14 +54,21 @@ func apply_shader():
 
 
 ### FLASH ###
+var timerstart = false
 
 func _on_button_pressed() -> void:
-	color_rect.visible = true
-	timer.start()
+	#var timer
+	if timerstart:
+		pass
+	else:
+		color_rect.visible = true
+		timer.start()
+		timerstart = true
 
 func _on_timer_timeout() -> void:
 	color_rect.visible = false
 	timeout_timeout.emit()
+	timerstart = false
 
 signal timeout_timeout
 
