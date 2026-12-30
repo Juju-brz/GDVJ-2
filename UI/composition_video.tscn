@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://rr6o8vjwtf81" path="res://UI/menu_button.gd" id="4_at1ir"]
 [ext_resource type="Script" uid="uid://b3xbx6c3gelh0" path="res://scripts/bpm_line_edit.gd" id="4_mx8h4"]
 [ext_resource type="Script" uid="uid://c1bj16e26qy7v" path="res://UI/filter_line_edit.gd" id="5_at1ir"]
+[ext_resource type="Script" uid="uid://bwl6j0qepge73" path="res://UI/filter_control.gd" id="5_jvvwv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nfwn"]
 bg_color = Color(0.43385607, 0.09019364, 0.112340935, 1)
@@ -134,22 +135,27 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8nfwn")
 text = "DELETTE ALL"
 
-[node name="Filter_Control" type="Control" parent="." unique_id=595914804]
+[node name="Filter_Control" type="Control" parent="." unique_id=595914804 node_paths=PackedStringArray("repeatBox", "compoVideo")]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("5_jvvwv")
+repeatBox = NodePath("Filter_Control_Win/VBoxContainer/Repeat")
+compoVideo = NodePath("..")
 
 [node name="Filter_Control_Win" type="Window" parent="Filter_Control" unique_id=1391037698]
 oversampling_override = 1.0
 title = "Filter Control"
 position = Vector2i(797, 36)
 size = Vector2i(381, 591)
+visible = false
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Filter_Control/Filter_Control_Win" unique_id=1546776756]
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Repeat" type="VBoxContainer" parent="Filter_Control/Filter_Control_Win/VBoxContainer" unique_id=1328142271]
+visible = false
 layout_mode = 2
 
 [node name="Label" type="Label" parent="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat" unique_id=129613773]

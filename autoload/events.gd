@@ -43,5 +43,6 @@ signal send_stop_playlist(idtable : int)
 # Filter #
 #signal send_filter(idtable : int, index : int)
 signal active_filter(idtable : int, index : int)
+signal deactive_filter(idtable : int, index : int)
 signal filter_repeat(idtable : int, index : int)
 signal filter_option(idtable : int, value : String)

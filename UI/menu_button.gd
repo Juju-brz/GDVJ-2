@@ -28,3 +28,4 @@ func effects(index):
 func cancel_effect(index):
 	print("cancel effect")
 	item_uncheck.emit(index)
+	EVENTS.deactive_filter.emit(idtable, index)
