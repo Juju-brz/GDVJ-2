@@ -31,4 +31,4 @@ func new_bpm(BPM : String):
 
 func _on_text_submitted(new_text: String) -> void:
 	v = new_text.to_float()
-	EVENTS.filter_option.emit(idtable, v)
+	EVENTS.filter_option.emit(idtable, new_text)

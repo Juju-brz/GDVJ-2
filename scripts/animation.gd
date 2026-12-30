@@ -76,6 +76,7 @@ func _input(event):
 	if is_selected:
 		if Input.is_action_just_pressed("media_lock"):
 			if lock == true:
+				#EVENTS.lock_media.emit()
 				lock = false
 			else:
 				lock = true

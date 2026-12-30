@@ -16,7 +16,7 @@ texRect = NodePath("CanvasLayer/TextureRect")
 BPM_Line_Edit = NodePath("UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer/BPM_Line_Edit")
 file_dialog_texture = NodePath("FileDialog_texture")
 color_rect = NodePath("CanvasLayer/ColorRect")
-color_rect_previz = NodePath("UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/FLASH_PREVIEW")
+color_rect_previz = NodePath("UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer2/FLASH_PREVIEW")
 timer = NodePath("Timer")
 timer_slider = NodePath("UI/Propeties_Panel/Window/VBoxContainer/FlashOptionCon/TimerSlider")
 timer_line_edit = NodePath("UI/Propeties_Panel/Window/VBoxContainer/FlashOptionCon/TimerLine")
@@ -168,6 +168,11 @@ layout_mode = 2
 [node name="HBoxContainer2" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=354654710]
 layout_mode = 2
 
+[node name="FLASH_PREVIEW" type="ColorRect" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer2" unique_id=1393756735]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_vertical = 0
+
 [node name="LabelFlash" type="Label" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer2" unique_id=1094408102]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -190,6 +195,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3" unique_id=453153182]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -197,57 +203,55 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RED" type="ColorRect" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/RSliderCon" unique_id=79218590]
-custom_minimum_size = Vector2(15, 0)
-layout_mode = 2
-size_flags_horizontal = 8
-color = Color(1, 0, 0, 1)
-
-[node name="RSlider" type="HSlider" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/RSliderCon" unique_id=400273276]
-layout_mode = 2
-size_flags_horizontal = 3
-max_value = 255.0
-step = 255.0
-value = 255.0
-
 [node name="GSliderCon" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer" unique_id=1198197740]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="GREEN" type="ColorRect" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/GSliderCon" unique_id=1396196762]
-custom_minimum_size = Vector2(15, 0)
-layout_mode = 2
-size_flags_horizontal = 8
-color = Color(0, 1, 0, 1)
-
-[node name="GSlider" type="HSlider" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/GSliderCon" unique_id=1670684539]
-layout_mode = 2
-size_flags_horizontal = 3
-max_value = 255.0
-step = 255.0
-value = 255.0
 
 [node name="BSliderCon" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer" unique_id=1197836302]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="BLUE" type="ColorRect" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/BSliderCon" unique_id=1990723091]
-custom_minimum_size = Vector2(15, 0)
+[node name="RED" type="ColorRect" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3" unique_id=79218590]
+custom_minimum_size = Vector2(15, 15)
 layout_mode = 2
 size_flags_horizontal = 8
-color = Color(0, 0, 1, 1)
+size_flags_vertical = 0
+color = Color(1, 0, 0, 1)
 
-[node name="BSlider" type="HSlider" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/BSliderCon" unique_id=772053687]
+[node name="RSlider" type="HSlider" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3" unique_id=400273276]
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 255.0
 step = 255.0
 value = 255.0
 
-[node name="FLASH_PREVIEW" type="ColorRect" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3" unique_id=1393756735]
-custom_minimum_size = Vector2(56.095, 58.81)
+[node name="GREEN" type="ColorRect" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3" unique_id=1396196762]
+custom_minimum_size = Vector2(15, 15)
 layout_mode = 2
+size_flags_horizontal = 0
 size_flags_vertical = 0
+color = Color(0, 1, 0, 1)
+
+[node name="GSlider" type="HSlider" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3" unique_id=1670684539]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 255.0
+step = 255.0
+value = 255.0
+
+[node name="BLUE" type="ColorRect" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3" unique_id=1990723091]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+color = Color(0, 0, 1, 1)
+
+[node name="BSlider" type="HSlider" parent="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3" unique_id=772053687]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 255.0
+step = 255.0
+value = 255.0
 
 [node name="FlashOptionCon" type="HBoxContainer" parent="UI/Propeties_Panel/Window/VBoxContainer" unique_id=850229370]
 layout_mode = 2
@@ -376,9 +380,9 @@ wait_time = 0.1
 [connection signal="text_submitted" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer/BPM_Line_Edit" to="." method="_on_bpm_line_edit_text_submitted"]
 [connection signal="pressed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer2/ButtonFlash" to="." method="_on_button_pressed"]
 [connection signal="toggled" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer2/CheckButton" to="." method="_on_check_button_toggled"]
-[connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/RSliderCon/RSlider" to="." method="_on_r_slider_value_changed"]
-[connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/GSliderCon/GSlider" to="." method="_on_g_slider_value_changed"]
-[connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/VBoxContainer/BSliderCon/BSlider" to="." method="_on_b_slider_value_changed"]
+[connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/RSlider" to="." method="_on_r_slider_value_changed"]
+[connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/GSlider" to="." method="_on_g_slider_value_changed"]
+[connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/HBoxContainer3/BSlider" to="." method="_on_b_slider_value_changed"]
 [connection signal="value_changed" from="UI/Propeties_Panel/Window/VBoxContainer/FlashOptionCon/TimerSlider" to="." method="_on_timer_slider_value_changed"]
 [connection signal="text_changed" from="UI/Propeties_Panel/Window/VBoxContainer/FlashOptionCon/TimerLine" to="." method="_on_timer_line_text_changed"]
 [connection signal="pressed" from="UI/Color_Palette/Window/VBoxContainer/Button" to="UI/Color_Palette" method="_on_button_pressed"]

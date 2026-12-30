@@ -142,33 +142,35 @@ offset_bottom = 40.0
 [node name="Filter_Control_Win" type="Window" parent="Filter_Control" unique_id=1391037698]
 oversampling_override = 1.0
 title = "Filter Control"
-position = Vector2i(701, 36)
-size = Vector2i(477, 591)
-visible = false
+position = Vector2i(797, 36)
+size = Vector2i(381, 591)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Filter_Control/Filter_Control_Win" unique_id=1546776756]
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Label" type="Label" parent="Filter_Control/Filter_Control_Win/VBoxContainer" unique_id=129613773]
+[node name="Repeat" type="VBoxContainer" parent="Filter_Control/Filter_Control_Win/VBoxContainer" unique_id=1328142271]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat" unique_id=129613773]
 layout_mode = 2
 text = "REPEAT"
 
-[node name="RepeatBoxContainer" type="HBoxContainer" parent="Filter_Control/Filter_Control_Win/VBoxContainer" unique_id=2090847530]
+[node name="RepeatBoxContainer" type="HBoxContainer" parent="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat" unique_id=2090847530]
 layout_mode = 2
 
-[node name="RepeatSlider" type="HSlider" parent="Filter_Control/Filter_Control_Win/VBoxContainer/RepeatBoxContainer" unique_id=359950572]
+[node name="RepeatSlider" type="HSlider" parent="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer" unique_id=359950572]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="RepeatLineEdit" type="LineEdit" parent="Filter_Control/Filter_Control_Win/VBoxContainer/RepeatBoxContainer" unique_id=360600107 node_paths=PackedStringArray("compoVideo")]
+[node name="RepeatLineEdit" type="LineEdit" parent="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer" unique_id=360600107 node_paths=PackedStringArray("compoVideo")]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 script = ExtResource("5_at1ir")
-compoVideo = NodePath("../../../../..")
+compoVideo = NodePath("../../../../../..")
 
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/AddClipBut" to="Window/VBoxContainer/CLIPTABLE" method="_on_add_clip_but_pressed"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/DelClipBut" to="Window/VBoxContainer/CLIPTABLE" method="_on_del_clip_but_pressed"]
@@ -179,5 +181,5 @@ compoVideo = NodePath("../../../../..")
 [connection signal="toggled" from="Window/VBoxContainer/HBoxContainer2/CheckButton" to="." method="_on_check_button_toggled"]
 [connection signal="item_selected" from="Window/VBoxContainer/HBoxContainer2/FilterBut" to="." method="_on_option_button_item_selected"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/DelAllBut" to="." method="_on_del_all_but_pressed"]
-[connection signal="text_changed" from="Filter_Control/Filter_Control_Win/VBoxContainer/RepeatBoxContainer/RepeatLineEdit" to="Filter_Control/Filter_Control_Win/VBoxContainer/RepeatBoxContainer/RepeatLineEdit" method="_on_text_changed"]
-[connection signal="text_submitted" from="Filter_Control/Filter_Control_Win/VBoxContainer/RepeatBoxContainer/RepeatLineEdit" to="Filter_Control/Filter_Control_Win/VBoxContainer/RepeatBoxContainer/RepeatLineEdit" method="_on_text_submitted"]
+[connection signal="text_changed" from="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer/RepeatLineEdit" to="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer/RepeatLineEdit" method="_on_text_changed"]
+[connection signal="text_submitted" from="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer/RepeatLineEdit" to="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer/RepeatLineEdit" method="_on_text_submitted"]
