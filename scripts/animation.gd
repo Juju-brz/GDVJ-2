@@ -50,6 +50,7 @@ func _ready():
 	EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
 	#EVENTS.send_filter.connect(apply_filter)
 	EVENTS.active_filter.connect(apply_filter)
+	EVENTS.filter_option.connect(filter_option)
 	
 	sprite = self
 	set_process_input(true)
@@ -395,8 +396,10 @@ func filter_repeat():
 """
 shader_type canvas_item;
 
+uniform float repeat = 2.0;
+
 void fragment() {
-	vec4 color = texture(TEXTURE, fract(UV * 2.0));
+	vec4 color = texture(TEXTURE, fract(UV * repeat));
 	COLOR = color ;
 }
 """
@@ -417,3 +420,11 @@ void fragment() {
 	var mat := ShaderMaterial.new()
 	mat.shader = shader
 	material = mat
+
+func filter_option(idtableImport, value):
+	if idtable != idtableImport:
+		pass
+	else:
+		print("change value repeat")
+		var mat := self.material as ShaderMaterial
+		mat.set_shader_parameter("repeat", value)

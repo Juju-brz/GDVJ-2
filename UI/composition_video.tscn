@@ -4,11 +4,12 @@
 [ext_resource type="Script" uid="uid://d4al31rrfr4oj" path="res://scripts/cliptable.gd" id="2_mx8h4"]
 [ext_resource type="Script" uid="uid://rr6o8vjwtf81" path="res://UI/menu_button.gd" id="4_at1ir"]
 [ext_resource type="Script" uid="uid://b3xbx6c3gelh0" path="res://scripts/bpm_line_edit.gd" id="4_mx8h4"]
+[ext_resource type="Script" uid="uid://c1bj16e26qy7v" path="res://UI/filter_line_edit.gd" id="5_at1ir"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nfwn"]
 bg_color = Color(0.43385607, 0.09019364, 0.112340935, 1)
 
-[node name="CompositionVideo" type="Control" unique_id=758574285 node_paths=PackedStringArray("window", "butclip", "menubut")]
+[node name="CompositionVideo" type="Control" unique_id=758574285 node_paths=PackedStringArray("window", "butclip", "menubut", "filter_control")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,12 +20,13 @@ script = ExtResource("1_8nfwn")
 window = NodePath("Window")
 butclip = NodePath("Window/VBoxContainer/HBoxContainer2/ClipPlayBut")
 menubut = NodePath("Window/VBoxContainer/HBoxContainer2/MenuButton")
+filter_control = NodePath("Filter_Control/Filter_Control_Win")
 
 [node name="Window" type="Window" parent="." unique_id=1057089431]
 oversampling_override = 1.0
 title = "Compo Table"
 position = Vector2i(0, 119)
-size = Vector2i(820, 287)
+size = Vector2i(880, 287)
 transient = true
 sharp_corners = true
 min_size = Vector2i(650, 76)
@@ -132,11 +134,50 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8nfwn")
 text = "DELETTE ALL"
 
+[node name="Filter_Control" type="Control" parent="." unique_id=595914804]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Filter_Control_Win" type="Window" parent="Filter_Control" unique_id=1391037698]
+oversampling_override = 1.0
+title = "Filter Control"
+position = Vector2i(701, 36)
+size = Vector2i(477, 591)
+visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Filter_Control/Filter_Control_Win" unique_id=1546776756]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Filter_Control/Filter_Control_Win/VBoxContainer" unique_id=129613773]
+layout_mode = 2
+text = "REPEAT"
+
+[node name="RepeatBoxContainer" type="HBoxContainer" parent="Filter_Control/Filter_Control_Win/VBoxContainer" unique_id=2090847530]
+layout_mode = 2
+
+[node name="RepeatSlider" type="HSlider" parent="Filter_Control/Filter_Control_Win/VBoxContainer/RepeatBoxContainer" unique_id=359950572]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="RepeatLineEdit" type="LineEdit" parent="Filter_Control/Filter_Control_Win/VBoxContainer/RepeatBoxContainer" unique_id=360600107 node_paths=PackedStringArray("compoVideo")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+script = ExtResource("5_at1ir")
+compoVideo = NodePath("../../../../..")
+
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/AddClipBut" to="Window/VBoxContainer/CLIPTABLE" method="_on_add_clip_but_pressed"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/DelClipBut" to="Window/VBoxContainer/CLIPTABLE" method="_on_del_clip_but_pressed"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/ClipPlayBut" to="." method="_on_clip_play_but_pressed"]
 [connection signal="text_submitted" from="Window/VBoxContainer/HBoxContainer2/LineEdit" to="." method="_on_line_edit_text_submitted"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/StopPlayBut" to="." method="_on_stop_play_but_pressed"]
 [connection signal="item_selected" from="Window/VBoxContainer/HBoxContainer2/BlendModeOptionBut" to="." method="_on_blend_mode_option_but_item_selected"]
+[connection signal="toggled" from="Window/VBoxContainer/HBoxContainer2/CheckButton" to="." method="_on_check_button_toggled"]
 [connection signal="item_selected" from="Window/VBoxContainer/HBoxContainer2/FilterBut" to="." method="_on_option_button_item_selected"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/DelAllBut" to="." method="_on_del_all_but_pressed"]
+[connection signal="text_changed" from="Filter_Control/Filter_Control_Win/VBoxContainer/RepeatBoxContainer/RepeatLineEdit" to="Filter_Control/Filter_Control_Win/VBoxContainer/RepeatBoxContainer/RepeatLineEdit" method="_on_text_changed"]
+[connection signal="text_submitted" from="Filter_Control/Filter_Control_Win/VBoxContainer/RepeatBoxContainer/RepeatLineEdit" to="Filter_Control/Filter_Control_Win/VBoxContainer/RepeatBoxContainer/RepeatLineEdit" method="_on_text_submitted"]

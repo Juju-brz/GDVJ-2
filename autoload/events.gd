@@ -6,7 +6,7 @@ signal code_pushed(code : String)                         #Compile new Shader Co
 #signal color_changed(bg_color: Color)
 signal seleted_changed(is_dragging: bool)                 #to delette
 #signal loading_screen(time:float)
-
+signal BPM_changed(BPM : String)
 ## CODE ##
 #signal send_function(function : String)
 
@@ -44,3 +44,4 @@ signal send_stop_playlist(idtable : int)
 #signal send_filter(idtable : int, index : int)
 signal active_filter(idtable : int, index : int)
 signal filter_repeat(idtable : int, index : int)
+signal filter_option(idtable : int, value : float)

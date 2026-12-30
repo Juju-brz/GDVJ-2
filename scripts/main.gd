@@ -38,6 +38,7 @@ func bpm_changed():
 
 func _on_bpm_line_edit_text_submitted(new_text: String) -> void:
 	bpm_changed()
+	EVENTS.BPM_changed.emit(new_text)
 
 func _on_import_tex_but_pressed() -> void:
 	file_dialog_texture.show()
