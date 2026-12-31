@@ -17,6 +17,10 @@ var stop_playlist = false
 var numberanim : Array
 var looptime   : int
 var popup 
+var run_count := 0
+@export var filter_control : Window
+var run_token := 0
+@export var compo_table_window : Window
 signal local_signal_anim_finish
 
 ### FUNCTIONS ###
@@ -26,7 +30,8 @@ func _ready() -> void:
 	EVENTS.delete_media.connect(delete_id_array)
 	EVENTS.anim_finish.connect(animation_finish)
 	EVENTS.check_loop_blend_mode.connect(check_anim_blend_mode_loop)
-	
+	EVENTS.checkButTable.connect(hide_table)
+	#print(idtable, "idtable")
 
 
 func add_id_array(id, tableid):
@@ -49,9 +54,6 @@ func delete_id_array(idImport):
 		numberanim.erase(idImport)
 		print("anim delette ","id", numberanim)
 
-var run_count := 0
-
-var run_token := 0
 
 func playlist_on():
 	if numberanim.is_empty() || numberanim.size() == 1:
@@ -138,12 +140,16 @@ func check_anim_blend_mode_loop(importtableid):
 	else:
 		EVENTS.checkloop_blend_mode_answer.emit(idtable, looptime, blendmode )
 
-@export var filter_control : Window
+func hide_table(idImport):
+	if idtable != idImport:
+		pass
+	else:
+		compo_table_window.visible = !compo_table_window.visible
+
 ### FILTER ###
 
 func _on_option_button_item_selected(index: int) -> void:
 	EVENTS.send_filter.emit(idtable, index)
-	
 
 
 func _on_check_button_toggled(toggled_on: bool) -> void:

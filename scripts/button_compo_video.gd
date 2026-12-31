@@ -29,12 +29,11 @@ func _ready():
 	EVENTS.delete_all_media.connect(delette_all)
 	EVENTS.active_change_color.connect(play_show)
 	EVENTS.deactive_change_color.connect(unplay_show)
-	#EVENTS.send_stop_playlist.connect(unplay_show)
 	EVENTS.playlist_run.connect(deactive_button)
 	EVENTS.exit_playlist.connect(playlist_finish)
 	EVENTS.reset_button_variables.connect(reset_button_variables)
 	print("button id ", id, " ", "idtable ", idtable)
-	#buttonCompoVideo.modulate = Color("ffffffff")
+	EVENTS.lock_media_shortcut.connect(lock_media_shortcut)
 
 func changeButtonIcon(buttonid, texture):
 	if buttonid != id:
@@ -69,12 +68,24 @@ func _on_but_lock_pressed() -> void:
 			pass
 		else:
 			EVENTS.lock_media.emit(id)  ## TO ADD send boolean value for more secure
-			if lock == false:
-				butlock.text = "LOCK"
-				lock = true
-			else:
-				butlock.text = "UNLOCK"
-				lock = false
+			lock_media_shortcut(id)
+			#if lock == false:
+				#butlock.text = "LOCK"
+				#lock = true
+			#else:
+				#butlock.text = "UNLOCK"
+				#lock = false
+
+func lock_media_shortcut(idImport):
+	if idImport != id:
+		pass
+	else:
+		if lock == false:
+			butlock.text = "LOCK"
+			lock = true
+		else:
+			butlock.text = "UNLOCK"
+			lock = false
 
 func _on_but_del_pressed() -> void:
 	EVENTS.delete_media.emit(id)
@@ -120,7 +131,6 @@ func deactive_button(ImportTableId):
 	else:
 		butplay.disabled = true
 		butlock.disabled = true
-
 
 func active_button(ImportTableId):
 	if idtable != ImportTableId:

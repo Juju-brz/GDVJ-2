@@ -32,3 +32,8 @@ func new_bpm(BPM : String):
 func _on_text_submitted(new_text: String) -> void:
 	v = new_text.to_float()
 	EVENTS.filter_option.emit(idtable, new_text)
+
+
+func _on_repeat_slider_value_changed(value: float) -> void:
+	self.text = str(value)
+	EVENTS.filter_option.emit(idtable, self.text)

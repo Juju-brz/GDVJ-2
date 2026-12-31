@@ -16,6 +16,7 @@ signal add_button_compo_icon(id : int , icon: Texture2D)   #create Icon on Butto
 signal delete_button_icon
 signal play_media(id : int)                                #Play Media
 signal lock_media(id : int)
+signal lock_media_shortcut(id : int)
 signal add_id_media(id : int, idTable : int)               # When animation create assign  an ID
 signal delete_media(id : int)
 signal delete_all_media()
@@ -46,3 +47,6 @@ signal active_filter(idtable : int, index : int)
 signal deactive_filter(idtable : int, index : int)
 signal filter_repeat(idtable : int, index : int)
 signal filter_option(idtable : int, value : String)
+
+
+signal checkButTable(idtable : int)

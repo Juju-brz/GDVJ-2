@@ -1,8 +1,15 @@
 [gd_scene format=3 uid="uid://txuup7mm6t7c"]
 
-[node name="Control" type="CheckButton" unique_id=963524642]
+[ext_resource type="Script" uid="uid://drfwg1eiadcxs" path="res://UI/check_button_compo_table.gd" id="1_yra63"]
+
+[node name="check_button_compo_table" type="CheckButton" unique_id=963524642]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+button_pressed = true
+text = "Composition Video"
+script = ExtResource("1_yra63")
+
+[connection signal="toggled" from="." to="." method="_on_toggled"]
