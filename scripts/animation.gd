@@ -11,7 +11,7 @@ var is_selected := false
 var zoom_mode = false
 var lock = true
 var hidebool : bool = true
-
+const  FX = preload("res://scenes/fx.tscn")
 ## id ##
 var id  = null
 var idtable = null
@@ -36,7 +36,7 @@ func assign_id(buttonid, CompoId):
 	else:
 		id = buttonid
 		idtable = CompoId
-		print( "Scene Animation" ,"id image ", id, " "," id table " , idtable)
+		#print( "Scene Animation" ,"id image ", id, " "," id table " , idtable)
 
 func _ready():
 	EVENTS.play_media.connect(play_media)
@@ -51,6 +51,7 @@ func _ready():
 	#EVENTS.send_filter.connect(apply_filter)
 	EVENTS.active_filter.connect(apply_filter)
 	EVENTS.filter_option.connect(filter_option)
+	EVENTS.active_filter.connect(create_filter)
 	
 	sprite = self
 	set_process_input(true)
@@ -430,3 +431,12 @@ func filter_option(idtableImport, value):
 		print("change value repeat")
 		var mat := self.material as ShaderMaterial
 		mat.set_shader_parameter("repeat", value)
+
+
+func create_filter(idImport, index):
+	if idtable != idImport:
+		pass
+	else:
+		var b = FX.instantiate()
+		b.id = idtable
+		add_child(b)

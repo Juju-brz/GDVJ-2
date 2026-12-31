@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cf5v7avbxednm"]
+
+[ext_resource type="Texture2D" uid="uid://dyf2tlsdgaykh" path="res://icon.svg" id="1_shpxk"]
+[ext_resource type="Script" uid="uid://djipu0q3yixep" path="res://scripts/fx.gd" id="2_xr8nv"]
+
+[node name="FX" type="TextureRect" unique_id=610639867]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = 3.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_shpxk")
+script = ExtResource("2_xr8nv")

@@ -11,7 +11,8 @@ var instances: Array = []  #All media imported
 @export var file_dialog_video : FileDialog
 
 const MediaScene = preload("res://scenes/media.tscn")
-const AnimScene = preload("res://scenes/Animation.tscn")
+const AnimScene  = preload("res://scenes/Animation.tscn")
+const fxScene    = preload("res://scenes/fx.tscn")
 
 var boutonComp = false
 var buttonid = null
@@ -124,3 +125,11 @@ func _on_button_compo_video_pressed(id, tableId) -> void:
 	boutonComp = true
 	buttonid = id
 	tableid = tableId
+
+
+### TEST ###
+
+#func _input(event: InputEvent) -> void:
+	#if Input.is_action_just_pressed("FX_import"):
+		#var b = fxScene.instantiate()
+		#add_child(b)

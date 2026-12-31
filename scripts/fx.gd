@@ -1,14 +1,32 @@
 extends TextureRect
 
-
+var id  = 0
+@export var AnimatedSprite : AnimatedSprite2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#id = AnimatedSprite.idtable
+	#print(id)
+	#filter_repeat()
+	#filter_bug()
 	filter_bug()
+	#EVENTS.active_filter.connect(filter_list)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func filter_list(idImport, index):
+	print("alors c'est comme ça")
+	if id != idImport:
+		pass
+	else:
+		
+		if index == 0:
+			filter_repeat()
+		if index == 1:
+			pass
+			print("index", index)
+		if index == 2:
+			print("alors  ça bbug")
+			filter_bug()
+			self.visible = true
 
 func filter_repeat():
 	var shader := Shader.new()
