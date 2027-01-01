@@ -12,11 +12,6 @@ func _ready() -> void:
 	idtable = compoVideo.idtable
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-	#v += delta
-	#print(v)
 
 
 #func _on_text_changed(new_text: String) -> void:

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ngmebcidlpbr"]
+
+[ext_resource type="Script" uid="uid://c1bj16e26qy7v" path="res://UI/filter_line_edit.gd" id="1_d00qd"]
+
+[node name="FX_UI" type="VBoxContainer" unique_id=1223665172]
+
+[node name="Label" type="Label" parent="." unique_id=873719305]
+layout_mode = 2
+text = "REPEAT"
+
+[node name="RepeatBoxContainer" type="HBoxContainer" parent="." unique_id=1944359508]
+layout_mode = 2
+
+[node name="RepeatSlider" type="HSlider" parent="RepeatBoxContainer" unique_id=2135069496]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 10.0
+value = 2.0
+
+[node name="RepeatLineEdit" type="LineEdit" parent="RepeatBoxContainer" unique_id=490121377]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "2.0"
+script = ExtResource("1_d00qd")
+
+[connection signal="value_changed" from="RepeatBoxContainer/RepeatSlider" to="RepeatBoxContainer/RepeatLineEdit" method="_on_repeat_slider_value_changed"]
+[connection signal="text_changed" from="RepeatBoxContainer/RepeatLineEdit" to="RepeatBoxContainer/RepeatLineEdit" method="_on_text_changed"]
+[connection signal="text_submitted" from="RepeatBoxContainer/RepeatLineEdit" to="RepeatBoxContainer/RepeatLineEdit" method="_on_text_submitted"]

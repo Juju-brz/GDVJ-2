@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://d4al31rrfr4oj" path="res://scripts/cliptable.gd" id="2_mx8h4"]
 [ext_resource type="Script" uid="uid://rr6o8vjwtf81" path="res://UI/menu_button.gd" id="4_at1ir"]
 [ext_resource type="Script" uid="uid://b3xbx6c3gelh0" path="res://scripts/bpm_line_edit.gd" id="4_mx8h4"]
-[ext_resource type="Script" uid="uid://c1bj16e26qy7v" path="res://UI/filter_line_edit.gd" id="5_at1ir"]
 [ext_resource type="Script" uid="uid://bwl6j0qepge73" path="res://UI/filter_control.gd" id="5_jvvwv"]
+[ext_resource type="PackedScene" uid="uid://ngmebcidlpbr" path="res://UI/FX_UI.tscn" id="6_jvvwv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nfwn"]
 bg_color = Color(0.43385607, 0.09019364, 0.112340935, 1)
@@ -141,13 +141,13 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("5_jvvwv")
-repeatBox = NodePath("Filter_Control_Win/VBoxContainer/Repeat")
+repeatBox = NodePath("Filter_Control_Win/VBoxContainer/REPEAT")
 compoVideo = NodePath("..")
 
 [node name="Filter_Control_Win" type="Window" parent="Filter_Control" unique_id=1391037698]
 oversampling_override = 1.0
 title = "Filter Control"
-position = Vector2i(797, 36)
+position = Vector2i(599, 36)
 size = Vector2i(381, 182)
 visible = false
 
@@ -155,32 +155,21 @@ visible = false
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Repeat" type="VBoxContainer" parent="Filter_Control/Filter_Control_Win/VBoxContainer" unique_id=1328142271]
+[node name="REPEAT" parent="Filter_Control/Filter_Control_Win/VBoxContainer" unique_id=1223665172 instance=ExtResource("6_jvvwv")]
 visible = false
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat" unique_id=129613773]
-layout_mode = 2
-text = "REPEAT"
-
-[node name="RepeatBoxContainer" type="HBoxContainer" parent="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat" unique_id=2090847530]
-layout_mode = 2
-
-[node name="RepeatSlider" type="HSlider" parent="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer" unique_id=359950572]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-max_value = 10.0
-value = 2.0
-
-[node name="RepeatLineEdit" type="LineEdit" parent="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer" unique_id=360600107 node_paths=PackedStringArray("compoVideo")]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 2
-size_flags_horizontal = 8
-text = "2.0"
-script = ExtResource("5_at1ir")
+[node name="RepeatLineEdit" parent="Filter_Control/Filter_Control_Win/VBoxContainer/REPEAT/RepeatBoxContainer" parent_id_path=PackedInt32Array(1223665172, 1944359508) index="1" unique_id=490121377 node_paths=PackedStringArray("compoVideo")]
 compoVideo = NodePath("../../../../../..")
+
+[node name="GLITCH" parent="Filter_Control/Filter_Control_Win/VBoxContainer" unique_id=1611920003 instance=ExtResource("6_jvvwv")]
+layout_mode = 2
+
+[node name="Label" parent="Filter_Control/Filter_Control_Win/VBoxContainer/GLITCH" index="0" unique_id=873719305]
+text = "GLITCH"
+
+[node name="RepeatLineEdit" parent="Filter_Control/Filter_Control_Win/VBoxContainer/GLITCH/RepeatBoxContainer" parent_id_path=PackedInt32Array(1611920003, 1944359508) index="1" unique_id=490121377]
+script = null
 
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/AddClipBut" to="Window/VBoxContainer/CLIPTABLE" method="_on_add_clip_but_pressed"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/DelClipBut" to="Window/VBoxContainer/CLIPTABLE" method="_on_del_clip_but_pressed"]
@@ -191,6 +180,6 @@ compoVideo = NodePath("../../../../../..")
 [connection signal="toggled" from="Window/VBoxContainer/HBoxContainer2/CheckButton" to="." method="_on_check_button_toggled"]
 [connection signal="item_selected" from="Window/VBoxContainer/HBoxContainer2/FilterBut" to="." method="_on_option_button_item_selected"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/DelAllBut" to="." method="_on_del_all_but_pressed"]
-[connection signal="value_changed" from="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer/RepeatSlider" to="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer/RepeatLineEdit" method="_on_repeat_slider_value_changed"]
-[connection signal="text_changed" from="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer/RepeatLineEdit" to="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer/RepeatLineEdit" method="_on_text_changed"]
-[connection signal="text_submitted" from="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer/RepeatLineEdit" to="Filter_Control/Filter_Control_Win/VBoxContainer/Repeat/RepeatBoxContainer/RepeatLineEdit" method="_on_text_submitted"]
+
+[editable path="Filter_Control/Filter_Control_Win/VBoxContainer/REPEAT"]
+[editable path="Filter_Control/Filter_Control_Win/VBoxContainer/GLITCH"]

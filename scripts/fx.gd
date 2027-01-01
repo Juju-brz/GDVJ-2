@@ -1,16 +1,22 @@
 extends TextureRect
 
 var id  = 0
-@export var AnimatedSprite : AnimatedSprite2D
+var index = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#id = AnimatedSprite.idtable
-	#print(id)
-	#filter_repeat()
-	#filter_bug()
-	filter_bug()
-	#EVENTS.active_filter.connect(filter_list)
+	EVENTS.deactive_filter.connect(delete_filter)
+	if index == 0:
+		filter_repeat()
+	if index == 1:
+		filter_edge_detection()
+	if index == 2:
+		filter_bug()
 
+func delete_filter(idtable, indexImport):
+	if id != idtable && index != indexImport:
+		pass
+	else:
+		queue_free()
 
 func filter_list(idImport, index):
 	print("alors c'est comme ça")
@@ -67,6 +73,25 @@ void fragment() {
 	uv = floor(uv * grid) / grid;
 	
 	COLOR = texture(screen_texture, uv);
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat
+
+func change_filter_bug():
+	var mat := self.material as ShaderMaterial
+	var test
+	mat.set_shader_parameter("escala_pixel", test)
+
+func filter_edge_detection():
+	var shader := Shader.new()
+	shader.code = """
+shader_type canvas_item;
+
+void fragment() {
+	vec4 color = texture(TEXTURE, UV);
+	COLOR = tan(color * 1.618);  // / sin(UV.x + TIME) ); //* 50.0;
 }
 """
 	var mat := ShaderMaterial.new()

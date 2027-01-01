@@ -49,8 +49,8 @@ func _ready():
 	EVENTS.change_blend_mode.connect(change_blend_mode)
 	EVENTS.checkloop_blend_mode_answer.connect(apply_table_option)
 	#EVENTS.send_filter.connect(apply_filter)
-	EVENTS.active_filter.connect(apply_filter)
-	EVENTS.filter_option.connect(filter_option)
+	#EVENTS.active_filter.connect(apply_filter)
+	#EVENTS.filter_option.connect(filter_option)
 	EVENTS.active_filter.connect(create_filter)
 	
 	sprite = self
@@ -121,8 +121,8 @@ func _process(delta):
 		else:
 			global_position = get_global_mouse_position() + drag_offset
 	
-	if mirror_filter_active == true:
-		mirror_filter_process()
+	#if mirror_filter_active == true:
+		#mirror_filter_process()
 
 func bring_to_front() -> void:
 	get_parent().move_child(self, -1)
@@ -360,83 +360,85 @@ void fragment() {
 
 
 ## FILTER  ##
-
-func apply_filter(idtableImport, index):
+#
+#func apply_filter(idtableImport, index):
+	##if idtable != idtableImport:
+		##pass
+	##else:
+		#if index == 0:
+			#filter_repeat()
+			#print("filter_repeat")
+		#if index == 1:
+			#filter_edge_detection()
+#
+#var d
+#var mirror_filter_active = false
+#
+#func mirror_filter():
+	#d = sprite.duplicate()
+	#add_child(d)
+	##sprite.play()
+	#d.position = Vector2(640, 360)
+	##d.position = sprite.position
+	#d.play()
+	#mirror_filter_active = true
+#
+#func mirror_filter_process():
+	#d.flip_h = true
+	##d.position.y = sprite.position.y * (1)
+	#d.position.x = sprite.position.x * (1)
+#
+#func mirror_filter_exist():
+	#d.queue_free()
+	#mirror_filter_active = false
+#
+#
+#func filter_repeat():
+	#var shader := Shader.new()
+	#shader.code = \
+#"""
+#shader_type canvas_item;
+#
+#uniform float repeat = 2.0;
+#
+#void fragment() {
+	#vec4 color = texture(TEXTURE, fract(UV * repeat));
+	#COLOR = color ;
+#}
+#"""
+	#var mat := ShaderMaterial.new()
+	#mat.shader = shader
+	#material = mat
+#
+#func filter_edge_detection():
+	#var shader := Shader.new()
+	#shader.code = """
+#shader_type canvas_item;
+#
+#void fragment() {
+	#vec4 color = texture(TEXTURE, UV);
+	#COLOR = tan(color * 1.618);  // / sin(UV.x + TIME) ); //* 50.0;
+#}
+#"""
+	#var mat := ShaderMaterial.new()
+	#mat.shader = shader
+	#material = mat
+#
+#func filter_option(idtableImport, value):
 	#if idtable != idtableImport:
 		#pass
 	#else:
-		if index == 0:
-			filter_repeat()
-			print("filter_repeat")
-		if index == 1:
-			filter_edge_detection()
-
-var d
-var mirror_filter_active = false
-
-func mirror_filter():
-	d = sprite.duplicate()
-	add_child(d)
-	#sprite.play()
-	d.position = Vector2(640, 360)
-	#d.position = sprite.position
-	d.play()
-	mirror_filter_active = true
-
-func mirror_filter_process():
-	d.flip_h = true
-	#d.position.y = sprite.position.y * (1)
-	d.position.x = sprite.position.x * (1)
-
-func mirror_filter_exist():
-	d.queue_free()
-	mirror_filter_active = false
-
-
-func filter_repeat():
-	var shader := Shader.new()
-	shader.code = \
-"""
-shader_type canvas_item;
-
-uniform float repeat = 2.0;
-
-void fragment() {
-	vec4 color = texture(TEXTURE, fract(UV * repeat));
-	COLOR = color ;
-}
-"""
-	var mat := ShaderMaterial.new()
-	mat.shader = shader
-	material = mat
-
-func filter_edge_detection():
-	var shader := Shader.new()
-	shader.code = """
-shader_type canvas_item;
-
-void fragment() {
-	vec4 color = texture(TEXTURE, UV);
-	COLOR = tan(color * 1.618);  // / sin(UV.x + TIME) ); //* 50.0;
-}
-"""
-	var mat := ShaderMaterial.new()
-	mat.shader = shader
-	material = mat
-
-func filter_option(idtableImport, value):
-	if idtable != idtableImport:
-		pass
-	else:
-		print("change value repeat")
-		var mat := self.material as ShaderMaterial
-		mat.set_shader_parameter("repeat", value)
-
-
+		#print("change value repeat")
+		#var mat := self.material as ShaderMaterial
+		#mat.set_shader_parameter("repeat", value)
+#
+#
 func create_filter(idImport, index):
 	if idtable != idImport:
 		pass
 	else:
 		var b = FX.instantiate()
 		b.id = idtable
+		b.index = index
+		b.position =  Vector2(-640, -360)  
 		add_child(b)
