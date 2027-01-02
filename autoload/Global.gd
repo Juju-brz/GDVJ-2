@@ -36,7 +36,8 @@ void fragment() {
 	// OUTPUT //
 	COLOR = vec4(color, 1.0);
 	//COLOR = vec4(tex.rgb, tex.a);
-}"""
+}
+"""
 
 var funcdir :=OS.get_executable_path().get_base_dir().path_join("contents/functions")
 

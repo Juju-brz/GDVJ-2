@@ -96,11 +96,8 @@ popup/item_3/id = 3
 popup/item_4/text = "SUB"
 popup/item_4/id = 4
 
-[node name="MenuBar" type="MenuBar" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1510202630]
-visible = false
-layout_mode = 2
-
 [node name="MenuButton" type="MenuButton" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1525158720 node_paths=PackedStringArray("compoVideo")]
+visible = false
 layout_mode = 2
 text = "FILTER"
 item_count = 3
@@ -117,19 +114,8 @@ script = ExtResource("4_at1ir")
 compoVideo = NodePath("../../../..")
 
 [node name="CheckButton" type="CheckButton" parent="Window/VBoxContainer/HBoxContainer2" unique_id=121149171]
-layout_mode = 2
-
-[node name="FilterBut" type="OptionButton" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1260066311]
 visible = false
 layout_mode = 2
-selected = 0
-item_count = 3
-popup/item_0/text = "FILTER"
-popup/item_0/id = 0
-popup/item_1/text = "Mirror"
-popup/item_1/id = 1
-popup/item_2/text = "truc2"
-popup/item_2/id = 2
 
 [node name="DelAllBut" type="Button" parent="Window/VBoxContainer/HBoxContainer2" unique_id=214730787]
 layout_mode = 2
@@ -178,7 +164,6 @@ script = null
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/StopPlayBut" to="." method="_on_stop_play_but_pressed"]
 [connection signal="item_selected" from="Window/VBoxContainer/HBoxContainer2/BlendModeOptionBut" to="." method="_on_blend_mode_option_but_item_selected"]
 [connection signal="toggled" from="Window/VBoxContainer/HBoxContainer2/CheckButton" to="." method="_on_check_button_toggled"]
-[connection signal="item_selected" from="Window/VBoxContainer/HBoxContainer2/FilterBut" to="." method="_on_option_button_item_selected"]
 [connection signal="pressed" from="Window/VBoxContainer/HBoxContainer2/DelAllBut" to="." method="_on_del_all_but_pressed"]
 
 [editable path="Filter_Control/Filter_Control_Win/VBoxContainer/REPEAT"]

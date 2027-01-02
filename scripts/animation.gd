@@ -440,5 +440,6 @@ func create_filter(idImport, index):
 		var b = FX.instantiate()
 		b.id = idtable
 		b.index = index
+		b.anim = self
 		b.position =  Vector2(-640, -360)  
 		add_child(b)

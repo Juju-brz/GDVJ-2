@@ -2,6 +2,7 @@ extends TextureRect
 
 var id  = 0
 var index = 0
+@export var anim : AnimatedSprite2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	EVENTS.deactive_filter.connect(delete_filter)
@@ -11,6 +12,12 @@ func _ready() -> void:
 		filter_edge_detection()
 	if index == 2:
 		filter_bug()
+
+
+func _process(delta: float) -> void:
+	var tex := anim.sprite_frames.get_frame_texture(anim.animation, anim.frame)
+	material.set_shader_parameter("screen_texture", tex)
+
 
 func delete_filter(idtable, indexImport):
 	if id != idtable && index != indexImport:

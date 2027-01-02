@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://bw2i1kpeccik"]
 
 [ext_resource type="StyleBox" uid="uid://c3y2cq20wo6pg" path="res://Themes/jujuBoxFlat.tres" id="1_170hi"]
+[ext_resource type="StyleBox" uid="uid://ci74loii66rr5" path="res://Themes/juju_normal_style_box.tres" id="2_hrs6w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4d4df"]
 bg_color = Color(0.24840015, 0.24840021, 0.24840006, 1)
@@ -10,9 +11,6 @@ bg_color = Color(0.7017631, 0.11826543, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wvylm"]
 bg_color = Color(0.7319803, 0, 0.05603619, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hrs6w"]
-bg_color = Color(0.4835255, 0.60613275, 0.7951887, 1)
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_hrs6w"]
 color = Color(0, 0, 0.75686276, 1)
@@ -43,11 +41,12 @@ Button/styles/disabled = SubResource("StyleBoxFlat_4d4df")
 Button/styles/focus = SubResource("StyleBoxFlat_xuokd")
 Button/styles/hover = ExtResource("1_170hi")
 Button/styles/hover_mirrored = SubResource("StyleBoxFlat_wvylm")
-Button/styles/normal = SubResource("StyleBoxFlat_hrs6w")
+Button/styles/normal = ExtResource("2_hrs6w")
 CheckButton/styles/focus = ExtResource("1_170hi")
 CheckButton/styles/hover = ExtResource("1_170hi")
 CheckButton/styles/hover_pressed = ExtResource("1_170hi")
 CheckButton/styles/hover_pressed_mirrored = ExtResource("1_170hi")
+CheckButton/styles/pressed = ExtResource("2_hrs6w")
 HSeparator/constants/separation = 8
 HSeparator/styles/separator = SubResource("StyleBoxLine_hrs6w")
 HSlider/styles/slider = SubResource("StyleBoxLine_170hi")
